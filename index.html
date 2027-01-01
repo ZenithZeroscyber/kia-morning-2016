@@ -61,7 +61,7 @@ td input[type=text]{width:100%;border:1px solid var(--line);border-radius:4px;pa
 .w.dim+.plab{opacity:.25}
 @media (max-width:800px){.wrap{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap;gap:4px}nav .sys{width:auto}}
 @media print{header,nav,#dia{display:none}.wrap{display:block}th{position:static}}
-.ve{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:5px 10px;font-size:13px;white-space:nowrap}@media (max-width:800px){header{position:static}th{position:static}nav{flex-wrap:nowrap;overflow-x:auto}nav .sys{flex:none}table{display:block;overflow-x:auto}td{min-width:120px}td:first-child{min-width:0}}
+.ve{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:5px 10px;font-size:13px;white-space:nowrap}@media (max-width:800px){header{position:static}th{position:static}nav{flex-wrap:nowrap;overflow-x:auto}nav .sys{flex:none}table{display:block;overflow-x:auto}td{min-width:120px}td:first-child,td:has(input[type=checkbox]){min-width:0}input[type=checkbox]{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -387,7 +387,7 @@ function renderNav() {
     const ws = wires.filter(w => trongHe(w, s.id));
     const d = ws.filter(w => st[w.key]?.d).length, m = ws.filter(w => st[w.key]?.m).length;
     return `<button class="sys ${s.id === curSys ? "on" : ""}" data-s="${s.id}">${s.name}<br>
-      <small>${ws.length} dây</small></button>`;
+      <small>${d}/${ws.length} đã đấu · ${m} đã đo</small><div class="bar"><i style="width:${ws.length ? d / ws.length * 100 : 0}%"></i></div></button>`;
   }).join("");
   nav.querySelectorAll(".sys").forEach(b => b.onclick = () => {
     curSys = b.dataset.s; sel = null;
@@ -513,13 +513,19 @@ function renderDau() {
   main.innerHTML = `
     <h2 style="margin:0 0 6px;font-size:17px">${sname} <small class="hint">(${ws.length} dây)</small></h2>
     <div class="legend">
+      <span style="--c:var(--todo)">Chưa đấu</span><span style="--c:var(--ok)">Đã đấu</span><span style="--c:var(--meas)">Đã đo thông mạch</span>
       <span class="nob"><b class="pan">PAN n</b> = dây đi qua công tắc pan</span><span>Bấm vào chân hoặc dây để làm nổi bật</span>
     </div>
+    <p class="hint" style="margin:0 0 8px">Dấu tick và ghi chú chỉ lưu trên trình duyệt này. <button id="xoa">Xóa hết dấu tick</button></p>
     <div id="dia">${ws.length ? renderDiagram(ws) : '<p class="hint" style="padding:12px">Không có dây nào khớp.</p>'}</div>
-    <table><thead><tr><th>#</th><th>Từ</th><th>Đến</th><th>Ghi chú</th></tr></thead><tbody>
+    <table><thead><tr><th>#</th><th>Từ</th><th>Đến</th><th>Ghi chú</th><th>Đã đấu</th><th>Đã đo</th><th>Ghi chú của bạn</th></tr></thead><tbody>
     ${ws.map(w => { const s = st[w.key] || {}; return `<tr data-i="${w.i}">
-      <td>${w.i + 1}</td><td>${epHtml(w.a, w)}</td><td>${epHtml(w.b, w)}</td><td>${w.note}${cdHtml(w)}</td></tr>`; }).join("")}
+      <td>${w.i + 1}</td><td>${epHtml(w.a, w)}</td><td>${epHtml(w.b, w)}</td><td>${w.note}${cdHtml(w)}</td>
+      <td><input type="checkbox" aria-label="Đã đấu" data-k="d" ${s.d ? "checked" : ""}></td>
+      <td><input type="checkbox" aria-label="Đã đo" data-k="m" ${s.m ? "checked" : ""}></td>
+      <td><input type="text" data-k="n" value="${(s.n || "").replace(/"/g, "&quot;")}" placeholder="vd: đo được 12 V"></td></tr>`; }).join("")}
     </tbody></table>`;
+  document.getElementById("xoa").onclick = () => { if (confirm("Xóa hết dấu tick và ghi chú của bạn trên trang này?")) { st = {}; save(); render(); } };
   const dia = document.getElementById("dia");
   dia.querySelectorAll(".w, .plab").forEach(p => p.onclick = e => { e.stopPropagation(); sel = { type: "w", i: +p.dataset.i }; applySel(); scrollRow(+p.dataset.i); });
   dia.querySelectorAll(".pin").forEach(g => g.onclick = e => { e.stopPropagation(); sel = { type: "p", ep: g.dataset.ep }; applySel(); });
