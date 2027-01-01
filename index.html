@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ đấu nối Kia Morning 2016</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2430;--mut:#6b7584;--line:#d9dde3;--acc:#e8590c;--ok:#2b8a3e;--meas:#1c7ed6;--todo:#5c6470;--warn:#c92a2a;--box:#eef2f7}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--panel:#1c2027;--ink:#e6e9ee;--mut:#9aa3b0;--line:#323844;--box:#232a33;--todo:#8a93a0}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0 12px 0 0}
+header input[type=search]{padding:6px 10px;border:1px solid var(--line);border-radius:6px;min-width:220px;background:var(--bg);color:var(--ink)}
+button{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.wrap{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 56px)}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:8px;overflow:auto}
+nav .sys{display:block;width:100%;text-align:left;margin:2px 0;padding:7px 9px;border:1px solid transparent}
+nav .sys.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+nav .bar{height:4px;background:var(--line);border-radius:2px;margin-top:4px;overflow:hidden}
+nav .bar i{display:block;height:100%;background:var(--ok)}
+nav small{color:var(--mut)}
+main{padding:12px 16px;overflow:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin-bottom:8px}
+.legend span::before{content:"";display:inline-block;width:22px;height:0;border-top:3px solid var(--c);vertical-align:middle;margin-right:5px}
+.legend .dash::before{border-top-style:dashed}
+#dia{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:62vh}
+svg text{fill:var(--ink);font-size:12px}
+.cbox{fill:var(--box);stroke:var(--line)}
+.ctitle{font-weight:600;font-size:12.5px}
+.cconn{fill:var(--mut)!important;font-size:11px}
+.pin{cursor:pointer}
+.pin circle{fill:var(--panel);stroke:var(--mut)}
+.pin:hover circle,.pin.sel circle{fill:var(--acc);stroke:var(--acc)}
+.pnum{font-weight:700}
+.w{fill:none;stroke-width:2;cursor:pointer;opacity:.85}
+.w.todo{stroke:var(--todo)} .w.done{stroke:var(--ok)} .w.meas{stroke:var(--meas)}
+.w.x{stroke-dasharray:6 4}
+.w.sel{stroke:var(--acc)!important;stroke-width:4;opacity:1}
+.w.dim,.pin.dim{opacity:.12}
+table{width:100%;border-collapse:collapse;background:var(--panel);margin-top:12px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{position:sticky;top:56px;background:var(--panel);z-index:1}
+tr.sel td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+tr:hover td{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.ep b{font-family:Consolas,monospace}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;border:1px solid}
+.tag.h{color:var(--ok);border-color:var(--ok)} .tag.c{color:var(--meas);border-color:var(--meas)} .tag.x{color:var(--warn);border-color:var(--warn)}
+td input[type=text]{width:100%;border:1px solid var(--line);border-radius:4px;padding:3px 5px;background:var(--bg);color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:14px}
+.note{color:var(--warn);font-size:12px}
+.cd{display:block;margin-top:3px;font-size:12px;color:var(--mut)}.cd b{color:var(--ink)}
+.hint{color:var(--mut);font-size:12px}
+.pan{display:inline-block;background:var(--acc);color:#fff;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700;white-space:nowrap}
+.legend .nob::before{display:none}
+.pancd{display:block;margin-top:3px;font-size:12px;color:var(--acc)}
+.plab rect{fill:var(--acc)}.plab text{fill:#fff;font-size:11px;font-weight:700}
+.w.dim+.plab{opacity:.25}
+@media (max-width:800px){.wrap{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap;gap:4px}nav .sys{width:auto}}
+@media print{header,nav,#dia{display:none}.wrap{display:block}th{position:static}}
+.ve{color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:5px 10px;font-size:13px;white-space:nowrap}@media (max-width:800px){header{position:static}th{position:static}nav{flex-wrap:nowrap;overflow-x:auto}nav .sys{flex:none}table{display:block;overflow-x:auto}td{min-width:120px}td:first-child{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sơ đồ đấu nối – Kia Morning 2016</h1>
+  <div class="tabs">
+    <button data-tab="dau" class="on">Đấu nối</button>
+    <button data-tab="pan">Pan</button>
+    <button data-tab="chan">Bảng chân giắc</button>
+  </div>
+  <input type="search" id="q" placeholder="Tìm: BCMA:18, M04-A, relay, gương…">
+  <button onclick="window.print()">In</button>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+const COMPONENTS=[{"id":"ACQ","name":"Bình ắc quy 12V","conn":"2 cọc bình, đặt ngoài tấm mica","pins":"+:Cọc dương (+)|-:Cọc âm (−)","note":"Cầu chì 30 A đặt sát cọc dương bình. Nối cọc (+) trước, (−) sau; tháo (−) trước, (+) sau. Mô hình không có chống ngược cực, phải kiểm tra đúng cực trước khi nối."},{"id":"TOO","name":"Nguồn tổ ong 12V 30A","conn":"domino ngõ ra nguồn","pins":"+:V+ (+12V)|-:V− (âm)","note":"Chỉnh 13,5 – 13,8 V. Không nối song song với ắc quy."},{"id":"SWN","name":"Công tắc chọn nguồn (1-0-2)","conn":"E-TEN1122, ON-OFF-ON 3 chân siết ốc, 15A","pins":"1:Bình ắc quy (+), sau cầu chì 30A|2:Nguồn tổ ong (+)|C:Chân chung (giữa) → POWER INPUT (+)","note":"Chỉ gạt khi chìa ở LOCK. Công tắc chịu 15 A nên cầu chì tổng FM là 15 A, không thay loại lớn hơn."},{"id":"PSU","name":"POWER INPUT – nguồn 12V vào mô hình","conn":"2 cọc trên tấm dưới","pins":"+:Dương (+12V)|-:Âm (mass) – điểm sao"},{"id":"VM","name":"Đồng hồ volt nguồn vào (LED 3 số)","conn":"Gắn tấm dưới, cạnh POWER INPUT (lỗ 45,9×28,2)","pins":"+:Dương – dây đỏ (loại 3 dây: đỏ + vàng chung)|-:Âm – dây đen","note":"Đo điện áp sau cầu chì tổng FM. Đồng hồ tắt là mất nguồn hoặc đứt FM."},{"id":"GND","name":"Mass chung: cầu đấu TD1530 (1–14 điều khiển, 15–30 công suất; cực 1 nối tắt cực 16, 1 dây cấp về điểm sao) hoặc điểm sao âm POWER INPUT","conn":"","pins":"G:Mass"},{"id":"BUS","name":"Thanh chia nguồn TD-1512 (lược cắt 4 đoạn: 1–4 B+, 5–6 ACC, 7–10 IG1, 11–12 IG2)","conn":"TD-1512","pins":"B:Thanh B+ thường trực|ACC:Thanh ACC|IG1:Thanh IG1 (ON + START)|IG2:Thanh IG2 (chỉ ON)"},{"id":"IGSW","name":"Ổ khóa điện – công tắc chính","conn":"giắc xanh 6 chân","pins":"1:AM2 – nguồn vào|2:IG2 – chỉ ON|3:ST – chỉ START|4:IG1 – ON, START|5:AM1 – nguồn vào|6:ACC – ACC, ON","note":"Chân thông nhau: ACC 5–6; ON 5–6–4 và 1–2; START 5–4 và 1–3."},{"id":"DEN","name":"Đèn báo vị trí ổ khóa (4 đèn AD16)","conn":"Ô IGNITION POSITION","pins":"ACC:Đèn ACC|IG1:Đèn IG1|IG2:Đèn IG2|ST:Đèn START|-:Mass chung 4 đèn"},{"id":"FUSE","name":"Cầu chì khoang máy (hộp 12 đường + cầu chì rời)","conn":"cầu chì lưỡi ATO","pins":"FM.v:FM 15A ✱ [cầu chì rời] – vào (Nguồn vào POWER INPUT (+))|FM.r:FM 15A ✱ [cầu chì rời] – ra → Thanh B+ (cầu chì tổng)|FIP.v:FIP 30A ✱ [hộp 12 đường] – vào (Thanh B+)|FIP.r:FIP 30A ✱ [hộp 12 đường] – ra → Hộp cầu chì taplo – 2 cọc nguồn FRONT-D|AM1.v:AM1 30A ✱ [hộp 12 đường] – vào (Thanh B+)|AM1.r:AM1 30A ✱ [hộp 12 đường] – ra → Ổ khóa AM1 → ACC, IG1|AM2.v:AM2 30A ✱ [hộp 12 đường] – vào (Thanh B+)|AM2.r:AM2 30A ✱ [hộp 12 đường] – ra → Ổ khóa AM2 → IG2, ST|FHI.v:FHI 15A ✱ [hộp 12 đường] – vào (Thanh B+)|FHI.r:FHI 15A ✱ [hộp 12 đường] – ra → Relay PHA|FFG.v:FFG 15A ✱ [hộp 12 đường] – vào (Thanh B+)|FFG.r:FFG 15A ✱ [hộp 12 đường] – ra → Relay sương mù trước|FHZ.v:FHZ 10A ✱ [hộp 12 đường] – vào (Thanh B+)|FHZ.r:FHZ 10A ✱ [hộp 12 đường] – ra → Cuộn relay Hazard (BCM)|F13.v:F13 30A [hộp 12 đường] – vào (Thanh B+)|F13.r:F13 30A [hộp 12 đường] – ra → Relay chính động cơ|F26.v:F26 10A [cầu chì rời] – vào (Relay COS (87))|F26.r:F26 10A [cầu chì rời] – ra → Cos trái|F31.v:F31 10A [cầu chì rời] – vào (Relay COS (87))|F31.r:F31 10A [cầu chì rời] – ra → Cos phải|F27.v:F27 15A [cầu chì rời] – vào (Relay chính (87))|F27.r:F27 15A [cầu chì rời] – ra → Kim phun, bô-bin|FEC.v:FEC 10A ✱ [cầu chì rời] – vào (Thanh IG1)|FEC.r:FEC 10A ✱ [cầu chì rời] – ra → ECM 18 (IG)|FSIM.v:FSIM 5A ✱ [cầu chì rời] – vào (Thanh IG1)|FSIM.r:FSIM 5A ✱ [cầu chì rời] – ra → Hộp module giả lập + đọc CAN (GX16-2)","note":"Hộp 12 đường: FIP, AM1, AM2, FHI, FFG, FHZ, F13. Cầu chì rời: FM, F26, F31, F27, FEC, FSIM."},{"id":"RFG","name":"Relay sương mù trước (rời)","conn":"Relay 4 chân 12V","pins":"85:Cuộn (+) ← FFG|86:Cuộn (−) ← BCM kéo mass|30:Chung (vào)|87:Thường mở (ra tải)"},{"id":"RHI","name":"Relay PHA (high beam, rời)","conn":"Relay 4 chân 12V","pins":"85:Cuộn (+) ← I/P-E 17 (F23 HOT IN ON)|86:Cuộn (−) ← BCM kéo mass|30:Chung (vào)|87:Thường mở (ra tải)"},{"id":"RLO","name":"Relay COS (low beam, rời)","conn":"Relay 4 chân 12V","pins":"85:Cuộn (+) ← I/P-E 17 (F23)|86:Cuộn (−) ← BCM kéo mass|30:Chung (vào)|87:Thường mở (ra tải)"},{"id":"RHZ","name":"Relay Hazard (BCM – báo động, nháy khi khóa, rời)","conn":"Relay 4 chân 12V","pins":"85:Cuộn (+) ← FHZ|86:Cuộn (−) ← BCM kéo mass|30:Chung (vào)|87:Thường mở (ra tải)"},{"id":"IPX","name":"Hộp cầu chì taplo zin – 2 cọc nguồn FRONT-D","conn":"91950-1Y541 (Yura)","pins":"D1:FRONT-D cọc 1 – B+ vào|D2:FRONT-D cọc 2 – B+ vào","note":"Hai cọc nguồn riêng nhau trong hộp, phải có B+ ở cả hai."},{"id":"IPA","name":"Hộp cầu chì taplo – giắc I/P-A","conn":"I/P-A (MAIN-A)","pins":"6:B+ – F19 10A = MF26 (ICM)|10:IG – gạt mưa 25A = MF30 (công tắc gạt mưa IG2)|20:ON/START – 10A = MF7 (hazard SW)"},{"id":"IPB","name":"Hộp cầu chì taplo – giắc I/P-B","conn":"I/P-B (MAIN-B)","pins":"1:IG2 vào hộp (nguồn MF29, MF21, MF40)|4:ON/START – F28 10A = MF16 (BCM A2)|6:ON – F34 10A = MF22 (BCM A3)|8:Cuộn relay Tail (BCM kéo mass)|14:ON/START – F28 10A = MF16 (taplo 39)|15:ACC – F38 10A|25:IG1 vào hộp (nguồn MF16, MF17, MF20, MF22)|31:ACC vào hộp (nguồn MF4)|32:B+ – F16 15A (hazard)|37:B+ vào cuộn relay kính (← I/P-C 28)|38:Cuộn relay kính (BCM kéo mass)|41:B+ – F1 10A = MF35 (BCM memory)|47:Cuộn relay LOCK (BCM)|48:Cuộn relay UNLOCK (BCM)|51:B+ – F1 10A = MF35 (taplo 40)|52:Mass relay khóa cửa"},{"id":"IPC","name":"Hộp cầu chì taplo – giắc I/P-C","conn":"I/P-C (MAIN-C)","pins":"9:ON/START – F32 10A = MF20 (ICM)|10:Xi nhan phải từ công tắc|11:Xi nhan trái từ công tắc|24:Xi nhan phải từ hazard SW|25:Xi nhan trái từ hazard SW|28:B+ – MF15 STOP (OBD 16, cuộn relay kính)"},{"id":"IPE","name":"Hộp cầu chì taplo – giắc I/P-E","conn":"I/P-E (FRONT-E)","pins":"4:Ra Tail – đèn parking|17:HOT IN ON – MF29 IGN2 10A (cuộn relay pha, cos)|32:IG – gạt mưa 25A = MF30 (motor gạt mưa; đo: thông MAIN-A 10)|40:Ra xi nhan trước PHẢI (đo: thông MAIN-C 10)|41:Ra xi nhan trước TRÁI"},{"id":"IPF","name":"Hộp cầu chì taplo – giắc I/P-F","conn":"I/P-F (FLOOR-F)","pins":"8:ACC – F38 10A (công tắc gương)|12:B+ – F1 10A (gập gương)|21:Ra relay UNLOCK (C)|22:Ra relay LOCK (A)|18:B+ – MF32 SAFETY P/WDW 25A (memory module kính tài, SD824-3)|24:F4 25A = MF42 – kính phụ (sau relay kính)|26:Ra relay UNLOCK (D)|31:Xi nhan phải ra đèn|34:Ra Tail RH|35:Ra Tail LH|38:Xi nhan trái ra đèn|41:Ra relay LOCK (B)|42:F3 25A = MF41 – kính tài (sau relay kính)"},{"id":"BCMA","name":"BCM – giắc A","conn":"M04-A","pins":"1:Memory power (B+)|2:ON/START input|3:ON input (IG2)|4:Công tắc cửa tài|5:Công tắc ca-pô|6:Công tắc unlock cửa tài|7:Công tắc unlock cửa phụ (mô hình không dùng: chuột độ)|8:Unlock cửa sau & cốp|9:Công tắc LOCK (công tắc kính tổng)|10:Công tắc UNLOCK (công tắc kính tổng)|12:ACC/ON input|15:Công tắc cửa sau LH|16:Công tắc cửa phụ|17:Công tắc cốp|18:Auto light switch|19:Head lamp LOW switch|20:Head lamp HIGH switch|22:P_GND|23:Front fog switch signal"},{"id":"BCMB","name":"BCM – giắc B","conn":"M04-B","pins":"1:Head lamp feedback|5:B-CAN High|6:B-CAN Low|7:Cảm biến AS – nguồn|8:Cảm biến AS – tín hiệu|10:Tail switch signal|13:Cảm biến AS – mass|14:K-Line (chẩn đoán)|17:Key in switch|18:Công tắc cửa sau RH|20:Head lamp signal (→ taplo)"},{"id":"BCMC","name":"BCM – giắc C","conn":"M04-C","pins":"4:Hazard relay control|5:Front fog relay control|6:Door LOCK relay control|7:Door UNLOCK relay control|13:S_GND|17:Burglar alarm relay|18:Head lamp HIGH relay control|22:Tail relay control|23:Head lamp LOW relay control|24:Power window relay control"},{"id":"MFL","name":"Công tắc tổ hợp đèn (bên trái)","conn":"M02-LA","pins":"1:Mass công tắc sương mù|2:Front fog switch|4:Xi nhan – chân chung (từ flasher)|5:Xi nhan PHẢI|6:Xi nhan TRÁI|7:TAIL|8:Mass công tắc đèn|9:AUTO|10:HEAD (cos)|12:Pha (HIGH)|13:Head lamp feedback (dimmer/passing)"},{"id":"MFW","name":"Công tắc gạt mưa – rửa kính (bên phải)","conn":"M02-W","pins":"1:EW – mass|2:HI|3:IG2 (nguồn)|4:LO|5:S – hồi vị|6:W – rửa kính"},{"id":"ALS","name":"Cảm biến ánh sáng","conn":"M27","pins":"1:SIG – tín hiệu|2:GND|8:PWR – nguồn"},{"id":"HLL","name":"Đèn đầu trái (LH)","conn":"EKG26","pins":"1:Xi nhan trước|2:HI (pha)|3:LO (cos)|4:Parking|5:Mass parking|6:Mass"},{"id":"HLR","name":"Đèn đầu phải (RH)","conn":"EKG27","pins":"1:Xi nhan trước|2:HI (pha)|3:LO (cos)|4:Parking|5:Mass parking|6:Mass"},{"id":"RCL","name":"Đèn hậu trái (Rear comb. LH)","conn":"F14","pins":"1:Tail|3:Mass|4:Xi nhan|5:Mass xi nhan"},{"id":"RCR","name":"Đèn hậu phải (Rear comb. RH)","conn":"F15","pins":"1:Tail|3:Mass|4:Xi nhan|5:Mass xi nhan"},{"id":"FGL","name":"Đèn sương mù trái","conn":"EKG43","pins":"1:Nguồn|2:Mass"},{"id":"FGR","name":"Đèn sương mù phải","conn":"EKG53","pins":"1:Nguồn|2:Mass"},{"id":"HAZ","name":"Công tắc Hazard","conn":"M18","pins":"1:Ra flasher (L)|3:Ra xi nhan TRÁI|4:Ra xi nhan PHẢI|5:Đèn nền (+)|6:Đèn nền (−)|7:Ra flasher – nguồn|8:IG (ON/START)|9:B+ (F16 15A)|10:Tín hiệu ra ABS/ESP"},{"id":"FLS","name":"Bộ tạo nháy (Flasher)","conn":"M25","pins":"1:L – ra (control)|2:B – nguồn|3:E – mass"},{"id":"WPM","name":"Motor gạt mưa trước","conn":"EKG07","pins":"1:Mass|2:Công tắc hồi vị (S)|3:B+ (IG 25A)|4:LO|5:HI"},{"id":"WSM","name":"Motor phun nước","conn":"EKG67","pins":"1:Mass|2:W (+)"},{"id":"PWM","name":"Công tắc kính tổng (cửa tài)","conn":"D02","pins":"1:Ra kính phụ – DOWN|2:Ra kính phụ – UP|3:Đèn nền|5:Khóa cửa – UNLOCK|6:AUTO → module kính tài (D04-5)|7:UP → module kính tài (D04-1)|8:DOWN → module kính tài (D04-6)|9:Nguồn kính phụ (F4 25A)|12:Mass|13:Khóa cửa – LOCK|16:Nguồn kính tài (F3 25A, qua relay kính)"},{"id":"PWP","name":"Công tắc kính cửa phụ","conn":"D21","pins":"1:Ra motor (1)|2:Từ công tắc tổng (DOWN)|3:Mass đèn nền|4:Ra motor (2)|6:Nguồn (F4 25A)|7:Từ công tắc tổng (UP)|8:Đèn nền"},{"id":"WMD","name":"Motor kính cửa tài có module chống kẹt (82450-1Y010, module 617018900)","conn":"D04 (6 chân)","pins":"1:UP – tín hiệu ← D02 7|2:Enable – B+ sau relay kính (F3 25A)|3:Memory power – B+ thường trực (MF32 SAFETY 25A)|4:Mass|5:AUTO – tín hiệu ← D02 6|6:DOWN – tín hiệu ← D02 8","note":"Motor có module chống kẹt (82450-1Y010), dùng với công tắc tổng 93570-1Y200."},{"id":"WMP","name":"Motor kính cửa phụ","conn":"D15","pins":"1:Cực 1|2:Cực 2"},{"id":"DAD","name":"Chuột khóa cửa tài (chuột độ 2 dây)","conn":"D08","pins":"1:Motor – LOCK (A)|2:Motor – UNLOCK (C)|3:Công tắc unlock (chuột zin) – BỎ|4:Mass công tắc unlock (chuột zin) – BỎ","note":"Chuột khóa 2 dây, không có công tắc báo mở khóa. Cọc 3, 4 để trống."},{"id":"DAP","name":"Chuột khóa cửa phụ (chuột độ 2 dây)","conn":"D18","pins":"1:Mass công tắc unlock (chuột zin) – BỎ|2:Công tắc unlock (chuột zin) – BỎ|3:Motor – LOCK (B)|4:Motor – UNLOCK (D)","note":"Chuột khóa 2 dây, không có công tắc báo mở khóa. Cọc 1, 2 để trống."},{"id":"MSW","name":"Công tắc chỉnh / gập gương","conn":"D06","pins":"2:UF – mở gương|3:F – gập gương|4:B+ (F1 10A)|5:E – mass|6:ACC (F38 10A)|8:VL – trái lên/xuống|9:HL – trái trái/phải|10:C – chân chung|11:HR – phải trái/phải|12:VR – phải lên/xuống"},{"id":"MRL","name":"Gương trái (tài)","conn":"D07","pins":"1:VL|2:HL|3:C – chung|4:Đèn xi nhan gương (mô hình không dùng)|5:Gập (F)|6:Mở (UF)|7:Sấy gương (không dùng)|8:Mass đèn xi nhan gương (mô hình không dùng)"},{"id":"MRR","name":"Gương phải (phụ)","conn":"D17","pins":"1:VR|2:HR|3:C – chung|4:Đèn xi nhan gương (mô hình không dùng)|5:Gập (F)|6:Mở (UF)|7:Sấy gương (không dùng)|8:Mass đèn xi nhan gương (mô hình không dùng)"},{"id":"CLU","name":"Bảng đồng hồ taplo","conn":"M01 (40 chân)","pins":"1:Phanh tay|2:Đèn IMMO|4:Dây an toàn|5:Cửa mở|8:Pha – mass|9:Cos – mass|10:Power GND|11:Cos (+)|13:Sương mù trước|14:Tail|15:Pha (+)|16:Xi nhan PHẢI|18:Xi nhan TRÁI|21:Head lamp input|23:Cửa tài mở|24:Áp suất nhớt|25:Charge|26:Tốc độ xe (xung)|27:Signal GND|28:C-CAN High|29:C-CAN Low|30:B-CAN High|31:B-CAN Low|33:Fuel GND|34:Tín hiệu nhiên liệu|38:Đèn nền (+)|39:IGN (+)|40:Battery (+)"},{"id":"FUEL","name":"Biến trở giả lập phao xăng","conn":"","pins":"1:Đầu 1|2:Đầu 2","note":"Biến trở thay cho phao xăng: khoảng 200 Ω kim chỉ E, khoảng 8 Ω kim chỉ F. Kim thay đổi chậm."},{"id":"ICM","name":"Hộp Immobilizer (ICM)","conn":"M09","pins":"1:Coil (−)|3:Đèn IMMO (transistor kéo mass)|5:B+ (F19 10A)|6:Coil (+)|7:Mass|8:K-Line chẩn đoán|9:Giao tiếp ECM (IMMO line)|10:ON/START (F32 10A)"},{"id":"COIL","name":"Ổ khóa – cuộn ăng-ten + công tắc báo chìa","conn":"giắc trắng (M05)","pins":"1:Cuộn ăng-ten|2:Cuộn ăng-ten|5:Công tắc báo chìa|6:Công tắc báo chìa","note":"Chân 1–2 là cuộn ăng-ten, 5–6 là công tắc báo chìa (thông khi cắm chìa)."},{"id":"SWC","name":"Công tắc cửa tài (gạt tay cửa)","conn":"công tắc 2 chân, gắn thêm","pins":"1:Tín hiệu → BCM A4|2:Mass","note":"Hở là cửa đóng, thông mass là cửa mở. Không đưa 12 V vào."},{"id":"SWK","name":"Công tắc mô phỏng xoay chìa ở cửa","conn":"công tắc 2 chân, gắn thêm","pins":"1:Tín hiệu → BCM A6|2:Mass","note":"Hở là cửa đang khóa, thông mass là đã xoay chìa mở cửa. Không đưa 12 V vào."},{"id":"COI","name":"Còi báo trộm 12V (loại tự kêu, dưới 100 mA)","conn":"2 dây","pins":"+:Dương|-:Âm → BCM C17","note":"Còi loại dòng nhỏ nối thẳng BCM. Muốn dùng còi xe phải thêm relay."},{"id":"ECM","name":"Hộp ECM động cơ","conn":"EKG-K (94 chân)","pins":"3:Power GND|4:Power GND|5:+B sau relay chính|6:+B sau relay chính|9:Kim phun #1|12:Tín hiệu START|16:CMP (EX) – tín hiệu|17:CMP (IN) – tín hiệu G|18:IG sau khóa điện|26:CMP (IN) – mass|27:Bô-bin #2|28:Bô-bin #1|30:Điều khiển relay chính|39:Tốc độ xe (VSS)|48:CMP (EX) – mass|50:Bô-bin #3|51:Kim phun #2|56:CKP – tín hiệu NE|57:C-CAN High|74:Kim phun #3|75:Relay bơm xăng (có IMMO)|76:Điều khiển relay đề|77:Power GND|78:CKP – chân 2 (CKP B, ngược pha chân 56)|79:C-CAN Low|80:IMMO line (← ICM 9)"},{"id":"MRLY","name":"Relay chính động cơ (Engine control relay)","conn":"Relay 4 chân 12V","pins":"85:Cuộn (+) B+|86:Cuộn (−) ← ECM 30|30:B+ (F13 30A)|87:Ra +B → ECM 5/6, kim phun, bô-bin"},{"id":"INJ","name":"Kim phun thật (1 cái, 2 chân, máy số 1)","conn":"FUEL INJECTOR, kim DENSO","pins":"1:(+) F27 → 1 chân kim phun|#1:(−) ECM 9 → chân còn lại","note":"“1” và “#1” là tên hai cọc trên mica. Kim thật ở máy 1, máy 2 và 3 chỉ có LED báo."},{"id":"IGC","name":"Ô bô-bin (bô-bin chỉ trưng bày)","conn":"IGNITION COIL, không nối bô-bin","pins":"+:(+) F27 → 3 LED|#1:(−) ECM 28 → LED 1"},{"id":"LINJ","name":"LED báo kim phun (3 LED 12V vỏ inox 6 mm + 1N4007)","conn":"Ô FUEL INJECTOR (lỗ Ø7,4)","pins":"+:+B chung → 3 diode 1N4007 (đầu không vạch); đầu vạch → dây đỏ (+) từng LED|#1:LED 1 (−) song song kim phun thật|#2:LED 2 (−) ← ECM 51|#3:LED 3 (−) ← ECM 74","note":"Mỗi LED nối tiếp một diode 1N4007, vạch quay về LED."},{"id":"LIGC","name":"LED báo bô-bin (3 LED 12V vỏ inox 6 mm + 1N4007)","conn":"Ô IGNITION COIL (lỗ Ø7,4)","pins":"+:+B chung → 3 diode 1N4007 (đầu không vạch); đầu vạch → dây đỏ (+) từng LED|#1:LED 1 (−) ← ECM 28|#2:LED 2 (−) ← ECM 27|#3:LED 3 (−) ← ECM 50","note":"Mỗi LED nối tiếp một diode 1N4007, vạch quay về LED."},{"id":"GX16","name":"Giắc GX16-8 – hộp module giả lập G/NE + đọc CAN","conn":"GX16-8 (thành hộp)","pins":"1:GND nguồn|2:+12V vào hộp (FSIM 5A)|3:GND cảm biến (dây riêng)|4:CMP nạp (G)|5:CMP xả|6:CKP A (NE)|7:CKP B|8:VSS – tốc độ xe","note":"Giắc từ hộp module tới ECM. Chân 3 là mass cảm biến, đi riêng, không chung mass tải."},{"id":"GXP","name":"Giắc GX16-8 PAN – 4 pan từ xa (module 4 relay trong hộp module)","conn":"GX16-8 (thành hộp, nhãn PAN)","pins":"1:Pan 1 vào – ECM 30|2:Pan 1 ra – relay chính 86|3:Pan 2 vào – cầu chì F27|4:Pan 2 ra – (+) kim phun|5:Pan 3 vào – taplo 28 (CAN-H)|6:Pan 3 ra – ECM 57 (CAN-H)|7:Pan 4 vào – BCM C18|8:Pan 4 ra – relay pha 86","note":"Rút giắc PAN thì 4 dây bị hở: máy không chạy, mất đèn pha. Tháo hộp module phải cắm giắc nối tắt 1–2, 3–4, 5–6, 7–8."},{"id":"CTA","name":"4 công tắc pan ẨN (giấu sau mica, không có trên mặt mica)","conn":"4 công tắc gạt đấu thẳng trên dây","pins":"A1:Công tắc A vào – B+ ICM|A2:Công tắc A ra – ICM 5|B1:Công tắc B vào – ICM 3|B2:Công tắc B ra – taplo 2 (đèn IMMO)|C1:Công tắc C vào – báo chìa|C2:Công tắc C ra – BCM B17|D1:Công tắc D vào – OBD 6 (CAN-H)|D2:Công tắc D ra – ECM 57 (CAN-H)","note":"ON là thông mạch, OFF là tạo lỗi. Sau buổi thực hành gạt cả 4 về ON."},{"id":"GXC","name":"Giắc GX16-3 CAN – bo đọc CAN (ESP32 + SN65HVD230)","conn":"GX16-3 (thành hộp, nhãn CAN)","pins":"1:CAN-H|2:CAN-L|3:Mass tín hiệu"},{"id":"DLC","name":"Giắc chẩn đoán OBD-II","conn":"DLC 16 chân","pins":"4:Mass thân xe|5:Mass tín hiệu|6:CAN High|12:Body K-Line|14:CAN Low|16:B+"}];
+const WIRES=[["ACQ:+","SWN:1","pwr","Cọc (+) bình → cầu chì 30A sát bình → công tắc chọn nguồn chân 1, dây đỏ 4 mm²","h"],["TOO:+","SWN:2","pwr","Tổ ong (+) → công tắc chọn nguồn chân 2, dây đỏ 4 mm²","h"],["SWN:C","PSU:+","pwr","Chân chung công tắc chọn nguồn → POWER INPUT (+), dây đỏ 4 mm²","h"],["TOO:-","PSU:-","pwr","Tổ ong (−) → POWER INPUT (−), dây đen 4 mm². Âm 2 nguồn nối chung","h"],["ACQ:-","PSU:-","pwr","Cọc (−) bình → POWER INPUT (−), dây đen 4 mm²","h"],["PSU:+","FUSE:FM.v","pwr","Dương nguồn vào cầu chì tổng FM (dây 4 mm²)","h"],["FUSE:FM.r","BUS:B","pwr","Ra thanh B+ thường trực","h"],["PSU:-","GND:G","pwr","Âm nguồn ra thanh mass","h"],["BUS:B","VM:+","pwr","Đồng hồ volt đo thanh B+ (sau FM)","h"],["VM:-","GND:G","pwr","Mass đồng hồ volt (đoạn mass điều khiển)","h"],["BUS:B","FUSE:FIP.v","pwr","","h"],["FUSE:FIP.r","IPX:D1","pwr","B+ vào hộp cầu chì taplo (cọc FRONT-D 1, dây đỏ to)","h"],["FUSE:FIP.r","IPX:D2","pwr","B+ vào hộp cầu chì taplo (cọc FRONT-D 2, dây xanh to) – đo: cấp MF12, 14, 15, 35, 36","h"],["BUS:B","FUSE:AM1.v","pwr","","h"],["FUSE:AM1.r","IGSW:5","pwr","Nguồn AM1 vào ổ khóa","h"],["BUS:B","FUSE:AM2.v","pwr","","h"],["FUSE:AM2.r","IGSW:1","pwr","Nguồn AM2 vào ổ khóa","h"],["IGSW:6","BUS:ACC","pwr","ACC: có điện ở ACC và ON, mất ở START","h"],["IGSW:4","BUS:IG1","pwr","IG1: có điện ở ON và START","h"],["IGSW:2","BUS:IG2","pwr","IG2: chỉ có điện ở ON, ngắt khi đề","h"],["BUS:ACC","IPB:31","pwr","ACC vào hộp cầu chì taplo (đo: lá nguồn MF4)","h"],["BUS:IG1","IPB:25","pwr","IG1 vào hộp cầu chì taplo (đo: chung nguồn MF16, MF17, MF20, MF22)","h"],["BUS:IG2","IPB:1","pwr","IG2 vào hộp cầu chì taplo (đo: chung nguồn MF21, MF29, MF40)","h"],["IGSW:3","ECM:12","pwr","ST → tín hiệu START của ECM. Nếu lắp máy đề/LED đề thì ST qua relay đề.","h"],["IGSW:6","DEN:ACC","pwr","Đèn báo ACC (trên mica)","h"],["IGSW:4","DEN:IG1","pwr","Đèn báo IG1 (trên mica)","h"],["IGSW:2","DEN:IG2","pwr","Đèn báo IG2 (trên mica)","h"],["IGSW:3","DEN:ST","pwr","Đèn báo START (trên mica)","h"],["DEN:-","HLL:5","pwr","Mass 4 đèn báo: nối chung mass cụm FRONT LAMP LH","h"],["BCMA:22","GND:G","pwr","P_GND","h"],["BCMC:13","GND:G","pwr","S_GND","h"],["BUS:B","FUSE:FHI.v","fuse","","h"],["BUS:B","FUSE:FFG.v","fuse","","h"],["BUS:B","FUSE:FHZ.v","fuse","","h"],["BUS:B","FUSE:F13.v","fuse","","h"],["BUS:IG1","FUSE:FEC.v","fuse","","h"],["BUS:IG1","FUSE:FSIM.v","fuse","Nguồn hộp module giả lập + đọc CAN","h"],["FUSE:FHI.r","RHI:30","fuse","Tiếp điểm relay PHA","h"],["IPE:17","RHI:85","fuse","HOT IN ON (F23 10A trong hộp taplo) cấp (+) cuộn relay PHA","h"],["IPE:17","RLO:85","fuse","Cuộn relay COS (+). Hãng lấy B+ (SD921-2), lấy chung IG2 với relay PHA cũng chạy","h"],["BUS:B","RLO:30","fuse","Tiếp điểm relay COS. Cầu chì F26/F31 nằm SAU relay như xe thật","h"],["RLO:87","FUSE:F26.v","fuse","","h"],["RLO:87","FUSE:F31.v","fuse","","h"],["FUSE:FFG.r","RFG:30","fuse","Tiếp điểm relay sương mù trước","h"],["FUSE:FFG.r","RFG:85","fuse","Cuộn relay sương mù (+). Hãng lấy nguồn ON (SD924-3), lấy B+ cũng chạy vì BCM điều khiển mass","h"],["FUSE:FHZ.r","RHZ:85","fuse","Cuộn relay Hazard (+), B+ sau FHZ","h"],["FUSE:F13.r","MRLY:30","fuse","B+ tiếp điểm relay chính","h"],["FUSE:F13.r","MRLY:85","fuse","Cuộn relay chính (+)","h"],["MRLY:87","FUSE:F27.v","fuse","","h"],["BCMA:1","IPB:41","pwr","BCM memory power – B+ thường trực (F1 10A)","h"],["BCMA:12","IPB:15","pwr","BCM ACC/ON (F38 10A)","h"],["BCMA:3","IPB:6","pwr","BCM ON input (F34 10A, đo ra ô MF22)","h"],["BCMA:2","IPB:4","pwr","BCM ON/START (F28 10A = MF16 CLUSTER)","h"],["ALS:8","BCMB:7","head","Nguồn cảm biến ánh sáng (~5V)","h"],["ALS:1","BCMB:8","head","Tín hiệu cảm biến (sáng ≈3,5–4V tắt đèn; tối ≈0,6–3,4V bật đèn)","h"],["ALS:2","BCMB:13","head","Mass cảm biến","h"],["MFL:9","BCMA:18","head","Công tắc AUTO","h"],["MFL:10","BCMA:19","head","Công tắc HEAD (cos)","h"],["MFL:12","BCMA:20","head","Công tắc pha (HIGH)","h"],["MFL:13","BCMB:1","head","Head lamp feedback (dimmer/passing)","h"],["MFL:8","GND:G","head","Mass công tắc đèn (GM04)","h"],["BCMC:18","GXP:7","head","BCM kéo mass cuộn relay PHA (thay E/R-EKGA 15) – đi qua PAN TỪ XA 4","h"],["BCMC:23","RLO:86","head","BCM kéo mass cuộn relay COS (thay E/R-EKGA 16)","h"],["RHI:87","HLL:2","head","Pha trái","h"],["RHI:87","HLR:2","head","Pha phải","h"],["FUSE:F26.r","HLL:3","head","Cos trái (F26 10A) – SD921-2: 2 pha, 3 cos, 6 mass","h"],["FUSE:F31.r","HLR:3","head","Cos phải (F31 10A)","h"],["HLL:6","GND:G","head","Mass đèn trái","h"],["HLR:6","GND:G","head","Mass đèn phải","h"],["BCMB:20","CLU:21","head","Head lamp signal → taplo","h"],["RHI:87","CLU:15","head","Báo pha trên taplo (+)","h"],["CLU:8","GND:G","head","Pha – mass taplo","h"],["MFL:7","BCMB:10","tail","Công tắc TAIL","h"],["BCMC:22","IPB:8","tail","BCM kéo mass cuộn relay Tail (RLY4 trong hộp taplo)","h"],["IPF:35","RCL:1","tail","Tail trái","h"],["IPF:34","RCR:1","tail","Tail phải","h"],["IPE:4","HLR:4","tail","Parking phải","h"],["IPE:4","HLL:4","tail","Parking trái – theo đèn phải (SD928-2)","h"],["RCL:3","GND:G","tail","","h"],["RCR:3","GND:G","tail","","h"],["HLR:5","GND:G","tail","","h"],["HLL:5","GND:G","tail","","h"],["IPF:35","CLU:14","tail","Báo Tail trên taplo","h"],["MFL:2","BCMA:23","fog","Công tắc sương mù","h"],["MFL:1","GND:G","fog","Mass công tắc sương mù","h"],["BCMC:5","RFG:86","fog","BCM kéo mass cuộn relay sương mù trước. Trên bo hộp taplo chỗ relay FRT/FOG để trống nên dùng relay rời","h"],["RFG:87","FGL:1","fog","","h"],["RFG:87","FGR:1","fog","","h"],["FGL:2","GND:G","fog","","h"],["FGR:2","GND:G","fog","","h"],["RFG:87","CLU:13","fog","Báo sương mù trên taplo (hãng: I/P chân 45 → M01-13)","h"],["HAZ:9","IPB:32","turn","B+ (F16 15A)","h"],["HAZ:8","IPA:20","turn","IG ON/START (MF7 10A)","h"],["HAZ:7","FLS:2","turn","Nguồn flasher qua công tắc hazard","h"],["FLS:1","HAZ:1","turn","Ngõ ra flasher → hazard SW","h"],["FLS:1","MFL:4","turn","Ngõ ra flasher → công tắc xi nhan","h"],["FLS:3","GND:G","turn","Mass flasher","h"],["HAZ:3","IPC:25","turn","Hazard → nhánh trái","h"],["HAZ:4","IPC:24","turn","Hazard → nhánh phải","h"],["MFL:6","IPC:11","turn","Xi nhan trái","h"],["MFL:5","IPC:10","turn","Xi nhan phải","h"],["IPC:11","CLU:18","turn","Báo xi nhan trái taplo","h"],["IPC:10","CLU:16","turn","Báo xi nhan phải taplo","h"],["IPF:38","RCL:4","turn","Đèn xi nhan sau trái","h"],["IPF:31","RCR:4","turn","Đèn xi nhan sau phải","h"],["IPE:41","HLL:1","turn","Đèn xi nhan trước trái (SD925-1, SD925-4). Đo: FRONT-E 41 thông MAIN-C 11","h"],["IPE:40","HLR:1","turn","Đèn xi nhan trước phải (SD925-1, SD925-4). Đo: FRONT-E 40 chỉ thông MAIN-C 10, khớp hãng","h"],["RCL:5","GND:G","turn","","h"],["RCR:5","GND:G","turn","","h"],["BCMC:4","RHZ:86","turn","BCM kéo mass cuộn relay Hazard rời (trên bo hộp taplo chỗ relay HAZARD để trống). BCM kích khi khóa bằng remote và khi báo trộm","h"],["CLU:10","GND:G","turn","Power GND taplo","h"],["MFW:3","IPA:10","wiper","IG2 cấp cho công tắc","h"],["MFW:2","WPM:5","wiper","HI","h"],["MFW:4","WPM:4","wiper","LO","h"],["MFW:5","WPM:2","wiper","Hồi vị (S)","h"],["MFW:6","WSM:2","wiper","Rửa kính (W)","h"],["MFW:1","GND:G","wiper","EW – mass","h"],["WPM:3","IPE:32","wiper","Nguồn motor gạt mưa (MF30 25A). Đo: MAIN-A 10 thông FRONT-E 32, khớp hãng","h"],["WPM:1","GND:G","wiper","","h"],["WSM:1","GND:G","wiper","","h"],["IPC:28","IPB:37","win","B+ (MF15 STOP 15A) cấp cuộn relay kính – dây nối tắt ngoài hộp, theo SD824-4","h"],["BCMC:24","IPB:38","win","BCM kéo mass cuộn relay kính (RLY11 trong hộp taplo)","h"],["IPF:42","PWM:16","win","Nguồn kính tài F3 25A (MF41)","h"],["IPF:24","PWM:9","win","Nguồn kính phụ F4 25A (MF42)","h"],["IPF:24","PWP:6","win","Nguồn công tắc kính phụ F4 25A (MF42)","h"],["PWM:7","WMD:1","win","Tín hiệu UP từ công tắc tổng vào module kính tài (SD824-3)","h"],["PWM:8","WMD:6","win","Tín hiệu DOWN từ công tắc tổng vào module kính tài (SD824-3)","h"],["PWM:6","WMD:5","win","Tín hiệu AUTO vào module kính tài (SD824-3). Mica không có giắc đo chân này","h"],["IPF:42","WMD:2","win","Enable: B+ sau relay kính, F3 25A = MF41 (SD824-3)","h"],["IPF:18","WMD:3","win","B+ thường trực cho module kính tài (MF32 25A, SD824-3)","h"],["WMD:4","GND:G","win","Mass module kính tài (dòng motor đi qua, dây ≥ 1,5 mm²)","h"],["PWM:12","GND:G","win","Mass công tắc tổng","h"],["PWM:1","PWP:2","win","","h"],["PWM:2","PWP:7","win","","h"],["PWP:1","WMP:1","win","","h"],["PWP:4","WMP:2","win","","h"],["PWM:13","BCMA:9","lock","Công tắc LOCK","h"],["PWM:5","BCMA:10","lock","Công tắc UNLOCK","h"],["BCMC:6","IPB:47","lock","BCM kéo mass relay LOCK","h"],["BCMC:7","IPB:48","lock","BCM kéo mass relay UNLOCK","h"],["IPB:52","GND:G","lock","Mass tiếp điểm thường đóng relay khóa","h"],["IPF:22","DAD:1","lock","Relay LOCK (A) → chuột tài (1 dây motor chuột độ)","h"],["IPF:21","DAD:2","lock","Relay UNLOCK (C) → chuột tài (dây motor còn lại; chạy ngược thì đảo 2 dây motor)","h"],["IPF:41","DAP:3","lock","Relay LOCK (B) → chuột phụ (1 dây motor chuột độ)","h"],["IPF:26","DAP:4","lock","Relay UNLOCK (D) → chuột phụ (dây motor còn lại; chạy ngược thì đảo 2 dây motor)","h"],["MSW:4","IPF:12","mirror","B+ gập gương (F1 10A)","h"],["MSW:6","IPF:8","mirror","ACC chỉnh gương (F38 10A)","h"],["MSW:5","GND:G","mirror","","h"],["MSW:3","MRL:5","mirror","Gập","h"],["MSW:3","MRR:5","mirror","Gập","h"],["MSW:2","MRL:6","mirror","Mở","h"],["MSW:2","MRR:6","mirror","Mở","h"],["MSW:10","MRL:3","mirror","Chân chung C","h"],["MSW:10","MRR:3","mirror","Chân chung C","h"],["MSW:8","MRL:1","mirror","VL","h"],["MSW:9","MRL:2","mirror","HL","h"],["MSW:12","MRR:1","mirror","VR","h"],["MSW:11","MRR:2","mirror","HR","h"],["CLU:40","IPB:51","info","Battery (+) – F1 10A = MF35 (SD940-1). I/P-B 19 là đường mass, không phải B+","h"],["CLU:39","IPB:14","info","IGN (+) – F28 10A = MF16 CLUSTER","h"],["CLU:27","GND:G","info","Signal GND","h"],["CLU:33","FUEL:1","info","Fuel GND","h"],["CLU:34","FUEL:2","info","Tín hiệu nhiên liệu","h"],["CLU:30","BCMB:5","info","B-CAN High (bản ETACS)","h"],["CLU:31","BCMB:6","info","B-CAN Low (bản ETACS)","h"],["CLU:28","GXP:5","info","C-CAN High – đi qua PAN TỪ XA 3","h"],["CLU:29","ECM:79","info","C-CAN Low","h"],["ICM:6","COIL:2","immo","Cuộn ăng-ten (không phân cực)","h"],["ICM:1","COIL:1","immo","Cuộn ăng-ten (không phân cực)","h"],["IPA:6","CTA:A1","immo","B+ thường trực ICM (F19 10A = MF26) – đi qua CÔNG TẮC ẨN A. Sơ đồ hãng ghi I/P-A 15, đo trên hộp này là chân 6","h"],["CTA:A2","ICM:5","immo","B+ thường trực ICM sau công tắc ẩn A","h"],["ICM:10","IPC:9","immo","ON/START (F32 10A = MF20, IG1). Sơ đồ hãng ghi chân 4, nhưng đo trên hộp này chân 4 thuộc MF29 (IG2, mất khi đề)","h"],["ICM:7","GND:G","immo","Mass (GM04)","h"],["ICM:3","CTA:B1","immo","Đèn IMMO (ICM kéo mass) – đi qua CÔNG TẮC ẨN B","h"],["CTA:B2","CLU:2","immo","Đèn IMMO sau công tắc ẩn B","h"],["ICM:9","ECM:80","immo","Đường giao tiếp ICM ↔ ECM","h"],["ICM:8","DLC:12","immo","K-Line chẩn đoán. Sơ đồ hãng: số ETM 13 = chân OBD 12 (số đúc trên giắc)","h"],["COIL:5","CTA:C1","immo","Công tắc báo chìa (key in) – đi qua CÔNG TẮC ẨN C; công tắc không phân cực, đổi 5/6 được","h"],["CTA:C2","BCMB:17","immo","Key in sau công tắc ẩn C","h"],["COIL:6","GND:G","immo","","h"],["ECM:3","GND:G","ecm","","h"],["ECM:4","GND:G","ecm","","h"],["ECM:77","GND:G","ecm","","h"],["ECM:18","FUSE:FEC.r","ecm","IG sau khóa điện","h"],["ECM:30","GXP:1","ecm","ECM kéo mass cuộn relay chính – đi qua PAN TỪ XA 1","h"],["MRLY:87","ECM:5","ecm","+B sau relay chính","h"],["MRLY:87","ECM:6","ecm","+B sau relay chính","h"],["FUSE:F27.r","GXP:3","ecm","(+) kim phun (F27 15A) – đi qua PAN TỪ XA 2","h"],["FUSE:F27.r","IGC:+","ecm","(+) 3 LED đánh lửa, cọc “+” trên mica (F27 15A). Không nối bô-bin","h"],["ECM:9","INJ:#1","ecm","(−) kim phun thật, cọc “#1” trên mica, máy số 1","h"],["ECM:51","LINJ:#2","ecm","Máy 2 chỉ có LED báo, không có kim thật","h"],["ECM:74","LINJ:#3","ecm","Máy 3 chỉ có LED báo, không có kim thật","h"],["ECM:28","IGC:#1","ecm","Tín hiệu đánh lửa máy 1, cọc “#1” trên mica → LED 1. Không nối bô-bin","h"],["ECM:27","LIGC:#2","ecm","Máy 2 chỉ có LED báo, không có bô-bin thật","h"],["ECM:50","LIGC:#3","ecm","Máy 3 chỉ có LED báo, không có bô-bin thật","h"],["INJ:1","LINJ:+","ecm","+B cho 3 LED báo kim phun (lấy chung cọc “1” ô kim phun), qua 3 diode 1N4007","h"],["INJ:#1","LINJ:#1","ecm","LED 1 (−), nối tại cọc “#1” ô kim phun","h"],["IGC:+","LIGC:+","ecm","+B cho 3 LED báo bô-bin (lấy chung cọc “+” ô bô-bin), qua 3 diode 1N4007","h"],["IGC:#1","LIGC:#1","ecm","LED 1 (−), nối tại cọc “#1” ô bô-bin","h"],["FUSE:FSIM.r","GX16:2","ecm","+12V vào hộp module (FSIM 5A, thanh IG1)","h"],["GX16:1","GND:G","ecm","Mass nguồn hộp module","h"],["GX16:3","ECM:26","ecm","Mass cảm biến CMP (IN) – dây mass riêng của mạch giả lập","h"],["GX16:3","ECM:48","ecm","Nối cầu mass cảm biến CMP (EX)","h"],["GX16:4","ECM:17","ecm","Xung G → CMP (IN) tín hiệu (Nano D2)","h"],["GX16:5","ECM:16","ecm","Xung CMP (EX) tín hiệu (Nano D3)","h"],["GX16:6","ECM:56","ecm","Xung NE → CKP tín hiệu (Nano D4)","h"],["GX16:7","ECM:78","ecm","CKP B, ngược pha với CKP A. ECM 56 và 78 là hai đầu cảm biến trục khuỷu","h"],["GX16:8","ECM:39","ecm","Tín hiệu tốc độ xe (VSS)","h"],["DLC:16","IPC:28","obd","B+ (STOP LAMP 15A = MF15, theo sơ đồ hãng)","h"],["DLC:4","GND:G","obd","","h"],["DLC:5","GND:G","obd","","h"],["DLC:6","CTA:D1","obd","CAN High (số ETM 3 = chân OBD 6) – đi qua CÔNG TẮC ẨN D","h"],["CTA:D2","ECM:57","obd","CAN High phía ECM sau công tắc ẩn D","h"],["DLC:6","GXC:1","obd","CAN-H tới bo đọc CAN","h"],["DLC:14","GXC:2","obd","CAN-L tới bo đọc CAN","h"],["DLC:5","GXC:3","obd","Mass tín hiệu cho bo đọc CAN","h"],["DLC:14","ECM:79","obd","CAN Low (số ETM 11 = chân OBD 14)","h"],["DLC:12","BCMB:14","obd","K-Line BCM","h"],["BCMA:4","SWC:1","alarm","Cửa tài mở → thông mass. Dây đi thẳng vào lỗ 4 giắc M04-A, mica không có cọc A4","h"],["SWC:2","GND:G","alarm","Mass công tắc cửa","h"],["BCMA:6","SWK:1","alarm","Xoay chìa mở cửa → thông mass","h"],["SWK:2","GND:G","alarm","Mass công tắc xoay chìa","h"],["FUSE:FHZ.r","COI:+","alarm","B+ cho còi, lấy chung sau cầu chì FHZ (xe thật lấy từ F5 HORN 10A)","h"],["COI:-","BCMC:17","alarm","BCM kéo mass làm còi kêu khi báo trộm","h"],["RHZ:85","RHZ:30","turn","Nối tắt trên đế relay: chân 30 lấy B+ sau FHZ","h"],["RHZ:87","HAZ:3","turn","Qua một diode 1N4007, vạch về phía công tắc hazard → xi nhan TRÁI","h"],["RHZ:87","HAZ:4","turn","Qua một diode 1N4007, vạch về phía công tắc hazard → xi nhan PHẢI","h"],["GXP:2","MRLY:86","ecm","Cuộn relay chính sau pan từ xa 1","h"],["GXP:4","INJ:1","ecm","(+) kim phun, cọc “1” trên mica, sau pan từ xa 2. Dùng dây 0,5 mm²","h"],["GXP:6","ECM:57","info","C-CAN High sau pan từ xa 3","h"],["GXP:8","RHI:86","head","Cuộn relay PHA sau pan từ xa 4","h"]];
+const SYSTEMS=[{"id":"pwr","name":"Nguồn, ổ khóa & mass"},{"id":"fuse","name":"Hộp cầu chì taplo, cầu chì & relay rời"},{"id":"head","name":"Đèn đầu (Auto light)"},{"id":"tail","name":"Đèn Tail – kích thước"},{"id":"fog","name":"Đèn sương mù"},{"id":"turn","name":"Xi nhan – Hazard"},{"id":"wiper","name":"Gạt mưa – rửa kính"},{"id":"win","name":"Nâng hạ kính"},{"id":"lock","name":"Khóa cửa"},{"id":"mirror","name":"Gương chiếu hậu"},{"id":"info","name":"Bảng đồng hồ (taplo)"},{"id":"immo","name":"Immobilizer"},{"id":"alarm","name":"Chống trộm (báo động)"},{"id":"ecm","name":"ECM + giả lập G/NE"},{"id":"obd","name":"Giắc chẩn đoán OBD-II"}];
+const XEM_CHUNG={"alarm":["COIL:5|CTA:C1","COIL:6|GND:G","CTA:C2|BCMB:17","BCMC:4|RHZ:86","FUSE:FHZ.r|RHZ:85","RHZ:85|RHZ:30","RHZ:87|HAZ:3","RHZ:87|HAZ:4"]};
+</script>
+<script>
+const CAU_DAU = {
+"PSU:+|FUSE:FM.v": {"so":[1],"dau":[]},
+"FUSE:FM.r|BUS:B": {"so":[4],"dau":["thanh chia nguồn TD-1512 cực 1"]},
+"BUS:B|VM:+": {"so":[5],"dau":["thanh chia nguồn TD-1512 cực 3"]},
+"BUS:B|FUSE:FIP.v": {"so":[6],"dau":["thanh chia nguồn TD-1512 cực 2"]},
+"FUSE:FIP.r|IPX:D1": {"so":[7],"dau":[]},
+"FUSE:FIP.r|IPX:D2": {"so":[8],"dau":[]},
+"FUSE:AM1.r|IGSW:5": {"so":[9],"dau":[]},
+"FUSE:AM2.r|IGSW:1": {"so":[10],"dau":[]},
+"IGSW:6|BUS:ACC": {"so":[11],"dau":["thanh chia nguồn TD-1512 cực 5"]},
+"IGSW:4|BUS:IG1": {"so":[12],"dau":["thanh chia nguồn TD-1512 cực 7"]},
+"IGSW:2|BUS:IG2": {"so":[13],"dau":["thanh chia nguồn TD-1512 cực 11"]},
+"BUS:ACC|IPB:31": {"so":[14],"dau":["thanh chia nguồn TD-1512 cực 6"]},
+"BUS:IG1|IPB:25": {"so":[15],"dau":["thanh chia nguồn TD-1512 cực 8"]},
+"BUS:IG2|IPB:1": {"so":[16],"dau":["thanh chia nguồn TD-1512 cực 12"]},
+"BCMA:1|IPB:41": {"so":[17],"dau":[]},
+"BCMA:12|IPB:15": {"so":[18],"dau":[]},
+"BCMA:3|IPB:6": {"so":[19],"dau":[]},
+"BCMA:2|IPB:4": {"so":[20],"dau":[]},
+"BUS:IG1|FUSE:FEC.v": {"so":[21],"dau":["thanh chia nguồn TD-1512 cực 9"]},
+"BUS:IG1|FUSE:FSIM.v": {"so":[22],"dau":["thanh chia nguồn TD-1512 cực 10"]},
+"FUSE:FHI.r|RHI:30": {"so":[23],"dau":[]},
+"IPE:17|RHI:85": {"so":[24],"dau":[]},
+"IPE:17|RLO:85": {"so":[25],"dau":[]},
+"BUS:B|RLO:30": {"so":[26],"dau":["thanh chia nguồn TD-1512 cực 4"]},
+"RLO:87|FUSE:F26.v": {"so":[27],"dau":[]},
+"RLO:87|FUSE:F31.v": {"so":[28],"dau":[]},
+"FUSE:FFG.r|RFG:30": {"so":[29],"dau":[]},
+"FUSE:FFG.r|RFG:85": {"so":[30],"dau":[]},
+"FUSE:FHZ.r|RHZ:85": {"so":[31],"dau":[]},
+"FUSE:F13.r|MRLY:30": {"so":[32],"dau":[]},
+"FUSE:F13.r|MRLY:85": {"so":[33],"dau":[]},
+"MRLY:87|FUSE:F27.v": {"so":[34],"dau":[]},
+"FUSE:F26.r|HLL:3": {"so":[35],"dau":[]},
+"FUSE:F31.r|HLR:3": {"so":[36],"dau":[]},
+"HAZ:9|IPB:32": {"so":[37,38],"dau":[],"pan":8,"doan":[37,38]},
+"HAZ:8|IPA:20": {"so":[39],"dau":[]},
+"MFW:3|IPA:10": {"so":[40],"dau":[]},
+"WPM:3|IPE:32": {"so":[41],"dau":[]},
+"IPF:42|PWM:16": {"so":[42],"dau":[]},
+"IPF:24|PWM:9": {"so":[43],"dau":[]},
+"IPF:24|PWP:6": {"so":[44],"dau":[]},
+"MSW:4|IPF:12": {"so":[45],"dau":[]},
+"MSW:6|IPF:8": {"so":[46],"dau":[]},
+"CLU:40|IPB:51": {"so":[47],"dau":[]},
+"CLU:39|IPB:14": {"so":[48,49],"dau":[],"pan":16,"doan":[48,49]},
+"IPA:6|CTA:A1": {"so":[50],"dau":[]},
+"ICM:10|IPC:9": {"so":[51,52],"dau":[],"pan":18,"doan":[51,52]},
+"ECM:18|FUSE:FEC.r": {"so":[53],"dau":[]},
+"FUSE:F27.r|GXP:3": {"so":[54],"dau":[]},
+"FUSE:F27.r|IGC:+": {"so":[55],"dau":[]},
+"FUSE:FSIM.r|GX16:2": {"so":[56],"dau":[]},
+"DLC:16|IPC:28": {"so":[57],"dau":[]},
+"RHI:87|HLL:2": {"so":[58,59],"dau":[],"pan":1,"doan":[58,59]},
+"RHI:87|HLR:2": {"so":[60],"dau":[]},
+"IPF:35|RCL:1": {"so":[61],"dau":[]},
+"IPF:34|RCR:1": {"so":[62],"dau":[]},
+"IPE:4|HLR:4": {"so":[63],"dau":[]},
+"IPE:4|HLL:4": {"so":[64],"dau":[]},
+"RFG:87|FGL:1": {"so":[65],"dau":[]},
+"RFG:87|FGR:1": {"so":[66],"dau":[]},
+"IPF:38|RCL:4": {"so":[67],"dau":[]},
+"IPF:31|RCR:4": {"so":[69],"dau":[]},
+"MFW:2|WPM:5": {"so":[71,72],"dau":[],"pan":10,"doan":[71,72]},
+"MFW:4|WPM:4": {"so":[73],"dau":[]},
+"MFW:6|WSM:2": {"so":[74],"dau":[]},
+"PWM:7|WMD:1": {"so":[75],"dau":[]},
+"PWM:8|WMD:6": {"so":[76],"dau":[]},
+"PWP:1|WMP:1": {"so":[77],"dau":[]},
+"PWP:4|WMP:2": {"so":[78],"dau":[]},
+"IPF:22|DAD:1": {"so":[79],"dau":[]},
+"IPF:21|DAD:2": {"so":[80],"dau":[]},
+"IPF:41|DAP:3": {"so":[81],"dau":[]},
+"IPF:26|DAP:4": {"so":[82],"dau":[]},
+"MSW:3|MRL:5": {"so":[83],"dau":[]},
+"MSW:3|MRR:5": {"so":[84],"dau":[]},
+"MSW:2|MRL:6": {"so":[85],"dau":[]},
+"MSW:2|MRR:6": {"so":[86],"dau":[]},
+"MSW:10|MRL:3": {"so":[87,88],"dau":[],"pan":15,"doan":[87,88]},
+"MSW:10|MRR:3": {"so":[89],"dau":[]},
+"MSW:8|MRL:1": {"so":[90],"dau":[]},
+"MSW:9|MRL:2": {"so":[91],"dau":[]},
+"MSW:12|MRR:1": {"so":[92],"dau":[]},
+"MSW:11|MRR:2": {"so":[93],"dau":[]},
+"ECM:9|INJ:#1": {"so":[94],"dau":[]},
+"ECM:51|LINJ:#2": {"so":[95],"dau":[]},
+"ECM:74|LINJ:#3": {"so":[96],"dau":[]},
+"ECM:28|IGC:#1": {"so":[97],"dau":[]},
+"ECM:27|LIGC:#2": {"so":[98],"dau":[]},
+"ECM:50|LIGC:#3": {"so":[99],"dau":[]},
+"IGSW:3|ECM:12": {"so":[100],"dau":[]},
+"ALS:8|BCMB:7": {"so":[101],"dau":[]},
+"ALS:1|BCMB:8": {"so":[102,103],"dau":[],"pan":3,"doan":[102,103]},
+"ALS:2|BCMB:13": {"so":[104],"dau":[]},
+"MFL:9|BCMA:18": {"so":[105],"dau":[]},
+"MFL:10|BCMA:19": {"so":[106],"dau":[]},
+"MFL:12|BCMA:20": {"so":[107],"dau":[]},
+"MFL:13|BCMB:1": {"so":[108],"dau":[]},
+"BCMC:18|GXP:7": {"so":[109],"dau":[]},
+"BCMC:23|RLO:86": {"so":[110,111],"dau":[],"pan":2,"doan":[110,111]},
+"BCMB:20|CLU:21": {"so":[112],"dau":[]},
+"RHI:87|CLU:15": {"so":[113],"dau":[]},
+"MFL:7|BCMB:10": {"so":[114,115],"dau":[],"pan":4,"doan":[114,115]},
+"BCMC:22|IPB:8": {"so":[116],"dau":[]},
+"IPF:35|CLU:14": {"so":[117],"dau":[]},
+"MFL:2|BCMA:23": {"so":[118],"dau":[]},
+"BCMC:5|RFG:86": {"so":[119,120],"dau":[],"pan":5,"doan":[119,120]},
+"RFG:87|CLU:13": {"so":[121],"dau":[]},
+"HAZ:7|FLS:2": {"so":[122],"dau":[]},
+"FLS:1|HAZ:1": {"so":[123],"dau":[]},
+"FLS:1|MFL:4": {"so":[124],"dau":[]},
+"HAZ:3|IPC:25": {"so":[125],"dau":[]},
+"HAZ:4|IPC:24": {"so":[126],"dau":[]},
+"MFL:6|IPC:11": {"so":[127,128],"dau":[],"pan":7,"doan":[127,128]},
+"MFL:5|IPC:10": {"so":[129],"dau":[]},
+"IPC:11|CLU:18": {"so":[130],"dau":[]},
+"IPC:10|CLU:16": {"so":[131],"dau":[]},
+"BCMC:4|RHZ:86": {"so":[132],"dau":[]},
+"MFW:5|WPM:2": {"so":[133,134],"dau":[],"pan":9,"doan":[133,134]},
+"BCMC:24|IPB:38": {"so":[135,136],"dau":[],"pan":12,"doan":[135,136]},
+"PWM:1|PWP:2": {"so":[137],"dau":[]},
+"PWM:2|PWP:7": {"so":[138],"dau":[]},
+"PWM:13|BCMA:9": {"so":[139],"dau":[]},
+"PWM:5|BCMA:10": {"so":[140],"dau":[]},
+"BCMC:6|IPB:47": {"so":[141],"dau":[]},
+"BCMC:7|IPB:48": {"so":[142,143],"dau":[],"pan":13,"doan":[142,143]},
+"CLU:33|FUEL:1": {"so":[146],"dau":[]},
+"CLU:34|FUEL:2": {"so":[147],"dau":[]},
+"CLU:30|BCMB:5": {"so":[148],"dau":[]},
+"CLU:31|BCMB:6": {"so":[149],"dau":[]},
+"CLU:28|GXP:5": {"so":[150],"dau":[]},
+"CLU:29|ECM:79": {"so":[151],"dau":[]},
+"ICM:6|COIL:2": {"so":[152],"dau":[]},
+"ICM:1|COIL:1": {"so":[153,154],"dau":[],"pan":17,"doan":[153,154]},
+"CTA:A2|ICM:5": {"so":[155],"dau":[]},
+"ICM:3|CTA:B1": {"so":[156],"dau":[]},
+"CTA:B2|CLU:2": {"so":[157],"dau":[]},
+"ICM:9|ECM:80": {"so":[158,159],"dau":[],"pan":19,"doan":[158,159]},
+"ICM:8|DLC:12": {"so":[160],"dau":[]},
+"COIL:5|CTA:C1": {"so":[161],"dau":[]},
+"CTA:C2|BCMB:17": {"so":[162],"dau":[]},
+"ECM:30|GXP:1": {"so":[163],"dau":[]},
+"MRLY:87|ECM:5": {"so":[164],"dau":[]},
+"MRLY:87|ECM:6": {"so":[165],"dau":[]},
+"GX16:3|ECM:26": {"so":[166],"dau":[]},
+"GX16:3|ECM:48": {"so":[167],"dau":[]},
+"GX16:4|ECM:17": {"so":[168],"dau":[]},
+"GX16:5|ECM:16": {"so":[169],"dau":[]},
+"GX16:6|ECM:56": {"so":[170,171],"dau":[],"pan":20,"doan":[170,171]},
+"GX16:7|ECM:78": {"so":[172],"dau":[]},
+"GX16:8|ECM:39": {"so":[173],"dau":[]},
+"DLC:6|CTA:D1": {"so":[174],"dau":[]},
+"CTA:D2|ECM:57": {"so":[175],"dau":[]},
+"DLC:6|GXC:1": {"so":[176],"dau":[]},
+"DLC:14|GXC:2": {"so":[177],"dau":[]},
+"DLC:5|GXC:3": {"so":[178],"dau":[]},
+"DLC:14|ECM:79": {"so":[179],"dau":[]},
+"DLC:12|BCMB:14": {"so":[180],"dau":[]},
+"ICM:7|GND:G": {"so":[182],"dau":["cầu đấu mass TD1530 cực 2 (điều khiển)"]},
+"ECM:77|GND:G": {"so":[183],"dau":["cầu đấu mass TD1530 cực 3 (điều khiển)"]},
+"MFL:8|GND:G": {"so":[184],"dau":["cầu đấu mass TD1530 cực 4 (điều khiển)"]},
+"MFL:1|GND:G": {"so":[184],"dau":["cầu đấu mass TD1530 cực 4 (điều khiển)"]},
+"MFW:1|GND:G": {"so":[184],"dau":["cầu đấu mass TD1530 cực 4 (điều khiển)"]},
+"MSW:5|GND:G": {"so":[185],"dau":["cầu đấu mass TD1530 cực 5 (điều khiển)"]},
+"DLC:4|GND:G": {"so":[186],"dau":["cầu đấu mass TD1530 cực 6 (điều khiển)"]},
+"DLC:5|GND:G": {"so":[187],"dau":["cầu đấu mass TD1530 cực 7 (điều khiển)"]},
+"CLU:8|GND:G": {"so":[188],"dau":["cầu đấu mass TD1530 cực 8 (điều khiển)"]},
+"CLU:10|GND:G": {"so":[189],"dau":["cầu đấu mass TD1530 cực 9 (điều khiển)"]},
+"CLU:27|GND:G": {"so":[190],"dau":["cầu đấu mass TD1530 cực 10 (điều khiển)"]},
+"BCMA:22|GND:G": {"so":[191],"dau":["cầu đấu mass TD1530 cực 11 (điều khiển)"]},
+"BCMC:13|GND:G": {"so":[192],"dau":["cầu đấu mass TD1530 cực 12 (điều khiển)"]},
+"COIL:6|GND:G": {"so":[193],"dau":["cầu đấu mass TD1530 cực 13 (điều khiển)"]},
+"PWM:12|GND:G": {"so":[196],"dau":["cầu đấu mass TD1530 cực 18 (công suất)"]},
+"ECM:3|GND:G": {"so":[197],"dau":["cầu đấu mass TD1530 cực 19 (công suất)"]},
+"ECM:4|GND:G": {"so":[198],"dau":["cầu đấu mass TD1530 cực 20 (công suất)"]},
+"HLL:6|GND:G": {"so":[199],"dau":["cầu đấu mass TD1530 cực 21 (công suất)"]},
+"HLL:5|GND:G": {"so":[199],"dau":["cầu đấu mass TD1530 cực 21 (công suất)"]},
+"FGL:2|GND:G": {"so":[199],"dau":["cầu đấu mass TD1530 cực 21 (công suất)"]},
+"HLR:6|GND:G": {"so":[200],"dau":["cầu đấu mass TD1530 cực 22 (công suất)"]},
+"HLR:5|GND:G": {"so":[200],"dau":["cầu đấu mass TD1530 cực 22 (công suất)"]},
+"FGR:2|GND:G": {"so":[200],"dau":["cầu đấu mass TD1530 cực 22 (công suất)"]},
+"RCL:3|GND:G": {"so":[201],"dau":["cầu đấu mass TD1530 cực 23 (công suất)"]},
+"RCL:5|GND:G": {"so":[201],"dau":["cầu đấu mass TD1530 cực 23 (công suất)"]},
+"RCR:3|GND:G": {"so":[202],"dau":["cầu đấu mass TD1530 cực 24 (công suất)"]},
+"RCR:5|GND:G": {"so":[202],"dau":["cầu đấu mass TD1530 cực 24 (công suất)"]},
+"WPM:1|GND:G": {"so":[204],"dau":["cầu đấu mass TD1530 cực 26 (công suất)"]},
+"VM:-|GND:G": {"so":[207],"dau":["điểm sao âm POWER INPUT (−)"]},
+"FLS:3|GND:G": {"so":[208,212],"dau":["điểm sao âm POWER INPUT (−)"],"pan":6,"doan":[212,208]},
+"WSM:1|GND:G": {"so":[209,213],"dau":["điểm sao âm POWER INPUT (−)"],"pan":11,"doan":[213,209]},
+"IPB:52|GND:G": {"so":[210,214],"dau":["điểm sao âm POWER INPUT (−)"],"pan":14,"doan":[214,210]},
+"GX16:1|GND:G": {"so":[211],"dau":["điểm sao âm POWER INPUT (−)"]},
+"IPC:28|IPB:37": {"so":[215],"dau":[]},
+"DEN:-|HLL:5": {"so":[216],"dau":[]},
+"IPE:41|HLL:1": {"so":[217],"dau":[]},
+"IPE:40|HLR:1": {"so":[218],"dau":[]},
+"IGSW:6|DEN:ACC": {"so":[219],"dau":[]},
+"IGSW:4|DEN:IG1": {"so":[220],"dau":[]},
+"IGSW:2|DEN:IG2": {"so":[221],"dau":[]},
+"IGSW:3|DEN:ST": {"so":[222],"dau":[]},
+"IPF:42|WMD:2": {"so":[223],"dau":[]},
+"IPF:18|WMD:3": {"so":[224],"dau":[]},
+"PWM:6|WMD:5": {"so":[225],"dau":[]},
+"WMD:4|GND:G": {"so":[226],"dau":["cầu đấu mass TD1530 cực 28 (công suất)"]},
+"INJ:1|LINJ:+": {"so":[227],"dau":[]},
+"INJ:#1|LINJ:#1": {"so":[228],"dau":[]},
+"IGC:+|LIGC:+": {"so":[231],"dau":[]},
+"IGC:#1|LIGC:#1": {"so":[232],"dau":[]},
+"PSU:-|GND:G": {"so":[181,194],"dau":["điểm sao âm POWER INPUT (−) → cầu đấu mass TD1530 cực 1","cực 1 nối tắt sang cực 16 (dây 194)"]},
+"BUS:B|FUSE:AM1.v": {"so":[6],"dau":["chung cọc dương hộp 12 đường (không đi dây riêng), cọc nhận B+ từ thanh chia nguồn TD-1512 cực 2"]},
+"BUS:B|FUSE:AM2.v": {"so":[6],"dau":["chung cọc dương hộp 12 đường (không đi dây riêng), cọc nhận B+ từ thanh chia nguồn TD-1512 cực 2"]},
+"BUS:B|FUSE:FHI.v": {"so":[6],"dau":["chung cọc dương hộp 12 đường (không đi dây riêng), cọc nhận B+ từ thanh chia nguồn TD-1512 cực 2"]},
+"BUS:B|FUSE:FFG.v": {"so":[6],"dau":["chung cọc dương hộp 12 đường (không đi dây riêng), cọc nhận B+ từ thanh chia nguồn TD-1512 cực 2"]},
+"BUS:B|FUSE:FHZ.v": {"so":[6],"dau":["chung cọc dương hộp 12 đường (không đi dây riêng), cọc nhận B+ từ thanh chia nguồn TD-1512 cực 2"]},
+"BUS:B|FUSE:F13.v": {"so":[6],"dau":["chung cọc dương hộp 12 đường (không đi dây riêng), cọc nhận B+ từ thanh chia nguồn TD-1512 cực 2"]},
+"ACQ:+|SWN:1": {"so":[235],"dau":["có cầu chì 30A sát cọc bình"]},
+"ACQ:-|PSU:-": {"so":[236],"dau":["vào điểm sao âm POWER INPUT (−)"]},
+"SWN:C|PSU:+": {"so":[237],"dau":["chân giữa công tắc chọn nguồn"]},
+"TOO:+|SWN:2": {"so":[238],"dau":[]},
+"TOO:-|PSU:-": {"so":[239],"dau":["vào điểm sao âm POWER INPUT (−)"]},
+"RHZ:85|RHZ:30": {"so":[241],"dau":[],"moi":1},
+"RHZ:87|HAZ:3": {"so":[242],"dau":[],"moi":1},
+"RHZ:87|HAZ:4": {"so":[243],"dau":[],"moi":1},
+"BCMA:4|SWC:1": {"so":[245],"dau":[],"moi":1},
+"SWC:2|GND:G": {"so":[246],"dau":["cầu đấu mass TD1530 cực 25 (đang trống)"],"moi":1},
+"BCMA:6|SWK:1": {"so":[247],"dau":[],"moi":1},
+"SWK:2|GND:G": {"so":[248],"dau":["cầu đấu mass TD1530 cực 25 (đang trống)"],"moi":1},
+"FUSE:FHZ.r|COI:+": {"so":[249],"dau":[],"moi":1},
+"COI:-|BCMC:17": {"so":[250],"dau":[],"moi":1},
+"GXP:2|MRLY:86": {"so":[251],"dau":[],"moi":1},
+"GXP:4|INJ:1": {"so":[252],"dau":[],"moi":1},
+"GXP:6|ECM:57": {"so":[253],"dau":[],"moi":1},
+"GXP:8|RHI:86": {"so":[254],"dau":[],"moi":1}
+};
+const PAN_LIST = [
+{"n":1,"he":"Chiếu sáng","loi":"Mất đèn pha bên trái","a":"RHI:87","b":"HLL:2","hien":"Bật pha: pha phải và đèn báo pha taplo sáng, pha trái không sáng."},
+{"n":2,"he":"Chiếu sáng","loi":"Mất cả hai đèn cos","a":"BCMC:23","b":"RLO:86","hien":"Bật HEAD: hai đèn cos không sáng; pha và nháy pha vẫn hoạt động."},
+{"n":3,"he":"Chiếu sáng","loi":"Mất tín hiệu cảm biến ánh sáng","a":"ALS:1","b":"BCMB:8","hien":"Chế độ AUTO hoạt động sai (đèn không tự bật/tắt theo ánh sáng); HEAD bằng tay bình thường."},
+{"n":4,"he":"Chiếu sáng","loi":"Mất tín hiệu công tắc TAIL","a":"MFL:7","b":"BCMB:10","hien":"Xoay về TAIL: đèn hậu, đèn kích thước và đèn báo Tail trên taplo không sáng."},
+{"n":5,"he":"Chiếu sáng","loi":"Mất điều khiển relay sương mù","a":"BCMC:5","b":"RFG:86","hien":"Bật sương mù: hai đèn sương mù và đèn báo taplo không sáng."},
+{"n":6,"he":"Tín hiệu","loi":"Bộ tạo nháy mất mass","a":"FLS:3","b":"GND:G","hien":"Xi nhan trái, phải và hazard đều không nháy."},
+{"n":7,"he":"Tín hiệu","loi":"Mất xi nhan trái từ công tắc","a":"MFL:6","b":"IPC:11","hien":"Gạt xi nhan trái không sáng; bật hazard vẫn nháy cả hai bên."},
+{"n":8,"he":"Tín hiệu","loi":"Mất nguồn B+ công tắc hazard","a":"IPB:32","b":"HAZ:9","hien":"Hazard không hoạt động khi tắt máy; xi nhan khi ON vẫn hoạt động."},
+{"n":9,"he":"Gạt mưa","loi":"Hở dây hồi vị","a":"MFW:5","b":"WPM:2","hien":"Tắt gạt mưa giữa chừng: lưỡi gạt dừng ngay, không về vị trí nghỉ; chế độ INT/MIST sai."},
+{"n":10,"he":"Gạt mưa","loi":"Mất tốc độ cao","a":"MFW:2","b":"WPM:5","hien":"Gạt LO bình thường, gạt HI không chạy."},
+{"n":11,"he":"Rửa kính","loi":"Motor phun nước mất mass","a":"WSM:1","b":"GND:G","hien":"Kéo cần rửa kính: gạt mưa chạy nhưng bơm nước không chạy."},
+{"n":12,"he":"Nâng hạ kính","loi":"Mất điều khiển relay kính","a":"BCMC:24","b":"IPB:38","hien":"Bật ON: cả kính tài và kính phụ không hoạt động."},
+{"n":13,"he":"Khóa cửa","loi":"Mất điều khiển relay UNLOCK","a":"BCMC:7","b":"IPB:48","hien":"Khóa được nhưng không mở khóa được."},
+{"n":14,"he":"Khóa cửa","loi":"Relay khóa cửa mất mass chung","a":"IPB:52","b":"GND:G","hien":"Bấm khóa hay mở khóa đều không chạy (motor không có đường về mass)."},
+{"n":15,"he":"Gương","loi":"Hở chân chung gương trái","a":"MSW:10","b":"MRL:3","hien":"Gương trái không chỉnh được cả 4 hướng; gương phải bình thường."},
+{"n":16,"he":"Thông tin","loi":"Taplo mất nguồn IGN","a":"CLU:39","b":"IPB:14","hien":"Bật ON: bảng đồng hồ không hiển thị, kim không chạy."},
+{"n":17,"he":"Chống trộm","loi":"Hở cuộn ăng-ten","a":"ICM:1","b":"COIL:1","hien":"Bật ON: đèn IMMO nháy, ECM không cho phun và đánh lửa."},
+{"n":18,"he":"Chống trộm","loi":"ICM mất nguồn IG","a":"ICM:10","b":"IPC:9","hien":"Bật ON: đèn IMMO không sáng kiểm tra, ECM không nhận xác thực, không phun."},
+{"n":19,"he":"Chống trộm","loi":"Hở đường ICM – ECM","a":"ICM:9","b":"ECM:80","hien":"Đèn IMMO sáng/nháy, ECM không cho phun và đánh lửa; lỗi đường truyền ICM – ECM."},
+{"n":20,"he":"Động cơ","loi":"Mất tín hiệu NE (CKP)","a":"GX16:6","b":"ECM:56","hien":"Immobilizer xác thực bình thường (đèn IMMO tắt) nhưng LED kim phun, bô-bin không nháy khi giả lập quay máy."}
+];
+
+</script>
+<script>
+// ---------- chuẩn bị dữ liệu ----------
+const comp = {};
+COMPONENTS.forEach(c => {
+  c.pinList = c.pins.split("|").map(s => { const i = s.indexOf(":"); return { n: s.slice(0, i), f: s.slice(i + 1) }; });
+  comp[c.id] = c;
+});
+const wires = WIRES.map((w, i) => ({ i, a: w[0], b: w[1], sys: w[2], note: w[3], conf: w[4], key: w[0] + "|" + w[1] }));
+// dây thuộc hệ khác nhưng xem chung (XEM_CHUNG trong data.js)
+const trongHe = (w, id) => id === "all" || w.sys === id || (typeof XEM_CHUNG !== "undefined" && (XEM_CHUNG[id] || []).includes(w.key));
+wires.forEach(w => [w.a, w.b].forEach(ep => {
+  const [cid, pn] = ep.split(":");
+  if (!comp[cid]) console.warn("Thiếu linh kiện", ep);
+  else if (!comp[cid].pinList.some(p => p.n === pn)) console.warn("Thiếu chân", ep);
+}));
+const pinName = ep => { const [c, p] = ep.split(":"); const pp = comp[c]?.pinList.find(x => x.n === p); return pp ? pp.f : "?"; };
+const CONF = { h: "Sơ đồ hãng", c: "Đồ án cũ", x: "Cần xác minh" };
+
+// ---------- lưu tiến độ (chỉ trong trình duyệt này) ----------
+const SKEY = "morning2016-xem";
+let st = {};
+try { st = JSON.parse(localStorage.getItem(SKEY)) || {}; } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} };
+// gộp tiến độ đi kèm (tien-do.js): chỉ thêm dấu tick, không bỏ tick đã có; mỗi "ma" chỉ gộp 1 lần nên bỏ tick sau đó vẫn giữ
+if (typeof TIEN_DO !== "undefined") try {
+  if (localStorage.getItem(SKEY + "-kem") !== TIEN_DO.ma) {
+    for (const [k, v] of Object.entries(TIEN_DO.dl)) { const o = st[k] || {}; st[k] = { d: !!(o.d || v.d), m: !!(o.m || v.m), n: o.n || v.n || "" }; }
+    save(); localStorage.setItem(SKEY + "-kem", TIEN_DO.ma);
+  }
+} catch (e) { for (const [k, v] of Object.entries(TIEN_DO.dl)) st[k] ||= { ...v }; }
+const S = w => (st[w.key] ||= { d: false, m: false, n: "" });
+const status = w => { const s = st[w.key]; return s?.m ? "meas" : s?.d ? "done" : "todo"; };
+
+let curSys = "all", tab = "dau", sel = null, q = "";
+try { curSys = localStorage.getItem(SKEY + "-sys") || "all"; } catch (e) {}
+{ const u = new URLSearchParams(location.search), he = u.get("he"); if (SYSTEMS.some(s => s.id === he) || he === "all") curSys = he; if (u.get("tim")) { q = u.get("tim"); document.getElementById("q").value = q; } if (["pan", "chan"].includes(u.get("tab"))) { tab = u.get("tab"); document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab)); } }
+
+// ---------- thanh bên ----------
+function renderNav() {
+  const list = [{ id: "all", name: "Toàn bộ hệ thống" }, ...SYSTEMS];
+  nav.innerHTML = list.map(s => {
+    const ws = wires.filter(w => trongHe(w, s.id));
+    const d = ws.filter(w => st[w.key]?.d).length, m = ws.filter(w => st[w.key]?.m).length;
+    return `<button class="sys ${s.id === curSys ? "on" : ""}" data-s="${s.id}">${s.name}<br>
+      <small>${ws.length} dây</small></button>`;
+  }).join("");
+  nav.querySelectorAll(".sys").forEach(b => b.onclick = () => {
+    curSys = b.dataset.s; sel = null;
+    try { localStorage.setItem(SKEY + "-sys", curSys); } catch (e) {}
+    render();
+  });
+}
+
+// ---------- sơ đồ SVG ----------
+const COLS = [
+  ["ACQ", "TOO", "SWN", "PSU", "VM", "BUS", "IGSW", "DEN", "FUSE", "IPX", "IPA", "IPB", "IPC", "IPE", "IPF"],
+  ["MFL", "MFW", "ALS", "HAZ", "PWM", "PWP", "MSW", "COIL", "SWC", "SWK", "GX16", "GXP", "CTA", "GXC", "FUEL", "DLC", "RFG", "RHI", "RLO", "RHZ"],
+  ["BCMA", "BCMB", "BCMC", "FLS", "MRLY", "ICM", "ECM", "CLU"],
+  ["HLL", "HLR", "RCL", "RCR", "FGL", "FGR", "WPM", "WSM", "WMD", "WMP", "DAD", "DAP", "MRL", "MRR", "INJ", "IGC", "COI"],
+  ["GND", "LINJ", "LIGC"],
+];
+const colOf = id => COLS.findIndex(c => c.includes(id));
+const BW = 250, GAP = 130, RH = 20, HEAD = 38, VGAP = 22;
+
+function matches(w) {
+  if (!q) return true;
+  const t = (w.a + " " + w.b + " " + w.note + " " + pinName(w.a) + " " + pinName(w.b) + " " +
+    comp[w.a.split(":")[0]].name + " " + comp[w.b.split(":")[0]].name + " " +
+    comp[w.a.split(":")[0]].conn + " " + comp[w.b.split(":")[0]].conn + " " + panTxt(w)).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(k => t.includes(k));
+}
+
+function renderDiagram(ws) {
+  const used = {};
+  ws.forEach(w => [w.a, w.b].forEach(ep => { const [c, p] = ep.split(":"); (used[c] ||= new Set()).add(p); }));
+  const pos = {}, colY = COLS.map(() => 20);
+  COLS.forEach((ids, ci) => ids.forEach(id => {
+    if (!used[id]) return;
+    const pins = comp[id].pinList.filter(p => used[id].has(p.n));
+    const h = HEAD + pins.length * RH + 8, x = 20 + ci * (BW + GAP), y = colY[ci];
+    pos[id] = { x, y, h, pins, ci };
+    colY[ci] += h + VGAP;
+  }));
+  const W = 20 + COLS.length * (BW + GAP), H = Math.max(...colY) + 20;
+  const pinXY = (ep, other) => {
+    const [c, p] = ep.split(":"), P = pos[c], k = P.pins.findIndex(x => x.n === p);
+    const oc = pos[other.split(":")[0]];
+    const right = oc.ci > P.ci || (oc.ci === P.ci && true);
+    return { x: right ? P.x + BW : P.x, y: P.y + HEAD + k * RH + RH / 2 - 2, r: right };
+  };
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  for (const id in pos) {
+    const P = pos[id], c = comp[id];
+    s += `<rect class="cbox" x="${P.x}" y="${P.y}" width="${BW}" height="${P.h}" rx="6"/>`;
+    s += `<text class="ctitle" x="${P.x + 8}" y="${P.y + 16}">${c.name}</text>`;
+    s += `<text class="cconn" x="${P.x + 8}" y="${P.y + 31}">${c.conn ? "Giắc " + c.conn : ""}</text>`;
+    P.pins.forEach((p, k) => {
+      const y = P.y + HEAD + k * RH + RH / 2 - 2;
+      const ep = id + ":" + p.n;
+      s += `<g class="pin" data-ep="${ep}"><circle cx="${P.x}" cy="${y}" r="4"/><circle cx="${P.x + BW}" cy="${y}" r="4"/>
+        <text class="pnum" x="${P.x + 10}" y="${y + 4}">${p.n}</text><text x="${P.x + 46}" y="${y + 4}">${p.f.length > 30 ? p.f.slice(0, 29) + "…" : p.f}</text>
+        <title>${c.name} – chân ${p.n}: ${p.f}</title></g>`;
+    });
+  }
+  ws.forEach(w => {
+    const A = pinXY(w.a, w.b), B = pinXY(w.b, w.a);
+    const dx = Math.max(40, Math.abs(B.x - A.x) / 2);
+    const c1 = A.x + (A.r ? dx : -dx), c2 = B.x + (B.r ? dx : -dx);
+    s += `<path class="w ${status(w)} ${w.conf === "x" ? "x" : ""}" data-i="${w.i}" d="M${A.x},${A.y} C${c1},${A.y} ${c2},${B.y} ${B.x},${B.y}"><title>${w.a} ↔ ${w.b}${w.note ? " – " + w.note : ""}</title></path>`;
+    const pn = panOf(w);
+    if (pn) { // nhãn PAN sát đầu dây, nằm trong khe giữa 2 cột (không đè khung linh kiện)
+      const E = /^(GXP|CTA):/.test(w.b) ? B : A, t = pn.t, tw = t.length * 6.6 + 10;
+      const mx = E.x + (E.r ? 1 : -1) * (tw / 2 + 10), my = E.y;
+      s += `<g class="plab" data-i="${w.i}"><rect x="${mx - tw / 2}" y="${my - 8}" width="${tw}" height="16" rx="4"/><text x="${mx}" y="${my + 4}" text-anchor="middle">${t}</text><title>Dây đi qua ${pn.dai}</title></g>`;
+    }
+  });
+  return s + "</svg>";
+}
+
+function applySel() {
+  const box = document.getElementById("dia");
+  if (!box) return;
+  const rel = sel == null ? null : sel.type === "w" ? new Set([sel.i]) : new Set(wires.filter(w => w.a === sel.ep || w.b === sel.ep).map(w => w.i));
+  box.querySelectorAll(".w").forEach(p => {
+    const i = +p.dataset.i;
+    p.classList.toggle("sel", !!rel && rel.has(i));
+    p.classList.toggle("dim", !!rel && !rel.has(i));
+  });
+  const eps = new Set(); if (rel) wires.filter(w => rel.has(w.i)).forEach(w => { eps.add(w.a); eps.add(w.b); });
+  box.querySelectorAll(".pin").forEach(g => { g.classList.toggle("sel", eps.has(g.dataset.ep)); g.classList.toggle("dim", !!rel && !eps.has(g.dataset.ep)); });
+  document.querySelectorAll("tr[data-i]").forEach(tr => tr.classList.toggle("sel", !!rel && rel.has(+tr.dataset.i)));
+}
+
+// ---------- tab Đấu nối ----------
+// số dây + cực cầu đấu lấy từ cau-dau.js (do ThietKeMica/tinh-di-day.js sinh)
+const CD = typeof CAU_DAU !== "undefined" ? CAU_DAU : {};
+const so3 = n => String(n).padStart(3, "0");
+// pan: 20 pan tay (tấm dưới) từ cau-dau.js + 4 pan từ xa (giắc GXP trong hộp module)
+const PL = typeof PAN_LIST !== "undefined" ? PAN_LIST : [];
+const XA = { 1: "Mất điều khiển relay chính", 2: "Mất nguồn kim phun", 3: "Mất CAN tới taplo", 4: "Mất đèn pha" };
+const AN = { A: ["ICM mất B+ thường trực", "Đo ICM chân 5 mất 12V"], B: ["Mất đèn IMMO", "Đèn IMMO không sáng khi bật ON, máy vẫn chạy"], C: ["Mất tín hiệu báo chìa", "BCM B17 không đổi khi cắm, rút chìa; máy vẫn chạy"], D: ["Đứt CAN-H giữa OBD và ECM", "Hộp module, máy chẩn đoán không đọc được ECM; taplo vẫn chạy"] };
+function panOf(w) {
+  const t = CD[w.key];
+  if (t && t.pan) return { t: "PAN " + t.pan, dai: "công tắc PAN " + t.pan + " trên tấm dưới" };
+  const g = [w.a, w.b].find(e => e.startsWith("GXP:"));
+  if (g) { const n = Math.ceil(+g.split(":")[1] / 2); return { t: "PAN XA " + n, dai: "pan từ xa " + n + " (relay trong hộp module, giắc GX16-8 PAN chân " + (2 * n - 1) + "–" + 2 * n + ")" }; }
+  const a = [w.a, w.b].find(e => e.startsWith("CTA:"));
+  if (a) return { t: "PAN ẨN " + a[4], dai: "công tắc pan ẩn " + a[4] + " giấu sau mica" };
+  return null;
+}
+const panTxt = w => { const p = panOf(w); return p ? p.t + " pan" : ""; };
+function epHtml(ep, w) {
+  const [c, p] = ep.split(":"), t = w && CD[w.key];
+  const cuc = t && (c === "GND" || c === "BUS") && t.dau.length ? `<br><b class="cd">→ ${t.dau.join("; ")}</b>` : "";
+  return `<span class="ep"><b>${comp[c].conn && comp[c].conn !== "?" ? comp[c].conn : c} – chân ${p}</b><br><small>${comp[c].name}: ${pinName(ep)}</small>${cuc}</span>`;
+}
+function cdHtml(w) {
+  const t = CD[w.key], p = panOf(w); let h = "";
+  if (t && t.pan) { const [c1, p1] = w.a.split(":"), [c2, p2] = w.b.split(":");
+    h += `<span class="pancd"><span class="pan">PAN ${t.pan}</span> Dây cắt 2 đoạn qua công tắc pan ${t.pan} (tấm dưới): ${c1} ${p1} → <b>dây ${so3(t.doan[0])}</b> → pan ${t.pan} → <b>dây ${so3(t.doan[1])}</b> → ${c2} ${p2}</span>`; }
+  else if (p) h += `<span class="pancd"><span class="pan">${p.t}</span> Đi qua ${p.dai}</span>`;
+  if (t) h += `<span class="cd">Dây số <b>${t.so.map(so3).join(", ")}</b>${t.moi ? " (không vẽ)" : ""}</span>`;
+  return h;
+}
+function renderDau() {
+  const ws = wires.filter(w => trongHe(w, curSys) && matches(w));
+  const sname = curSys === "all" ? "Toàn bộ hệ thống" : SYSTEMS.find(s => s.id === curSys).name;
+  main.innerHTML = `
+    <h2 style="margin:0 0 6px;font-size:17px">${sname} <small class="hint">(${ws.length} dây)</small></h2>
+    <div class="legend">
+      <span class="nob"><b class="pan">PAN n</b> = dây đi qua công tắc pan</span><span>Bấm vào chân hoặc dây để làm nổi bật</span>
+    </div>
+    <div id="dia">${ws.length ? renderDiagram(ws) : '<p class="hint" style="padding:12px">Không có dây nào khớp.</p>'}</div>
+    <table><thead><tr><th>#</th><th>Từ</th><th>Đến</th><th>Ghi chú</th></tr></thead><tbody>
+    ${ws.map(w => { const s = st[w.key] || {}; return `<tr data-i="${w.i}">
+      <td>${w.i + 1}</td><td>${epHtml(w.a, w)}</td><td>${epHtml(w.b, w)}</td><td>${w.note}${cdHtml(w)}</td></tr>`; }).join("")}
+    </tbody></table>`;
+  const dia = document.getElementById("dia");
+  dia.querySelectorAll(".w, .plab").forEach(p => p.onclick = e => { e.stopPropagation(); sel = { type: "w", i: +p.dataset.i }; applySel(); scrollRow(+p.dataset.i); });
+  dia.querySelectorAll(".pin").forEach(g => g.onclick = e => { e.stopPropagation(); sel = { type: "p", ep: g.dataset.ep }; applySel(); });
+  dia.onclick = () => { sel = null; applySel(); };
+  main.querySelectorAll("tr[data-i]").forEach(tr => {
+    const w = wires[+tr.dataset.i];
+    tr.onclick = e => { if (e.target.tagName === "INPUT") return; sel = { type: "w", i: w.i }; applySel(); };
+    tr.querySelectorAll("input").forEach(inp => {
+      const k = inp.dataset.k;
+      inp.onchange = () => { S(w)[k] = inp.type === "checkbox" ? inp.checked : inp.value; save(); renderNav();
+        const p = dia.querySelector(`.w[data-i="${w.i}"]`); if (p) p.setAttribute("class", `w ${status(w)} ${w.conf === "x" ? "x" : ""}`); applySel(); };
+    });
+  });
+  applySel();
+}
+function scrollRow(i) { const tr = document.querySelector(`tr[data-i="${i}"]`); if (tr) tr.scrollIntoView({ block: "center", behavior: "smooth" }); }
+
+// ---------- tab Pan ----------
+function renderPan() {
+  const wOf = (a, b) => wires.find(w => (w.a === a && w.b === b) || (w.a === b && w.b === a));
+  const ten = ep => { const [c, p] = ep.split(":"); return `<b>${comp[c].conn && comp[c].conn !== "?" ? comp[c].conn : c} – chân ${p}</b><br><small>${comp[c].name}: ${pinName(ep)}</small>`; };
+  const rows = PL.filter(p => !q || (p.he + p.loi + p.a + p.b + " pan " + p.n).toLowerCase().includes(q.toLowerCase())).map(p => {
+    const w = wOf(p.a, p.b), t = CD[w.key], A = w.a, B = w.b;
+    return `<tr data-i="${w.i}"><td><span class="pan">PAN ${p.n}</span></td><td>${p.he}<br><b>${p.loi}</b></td>
+      <td>${ten(A)}</td><td>dây <b>${so3(t.doan[0])}</b> → <span class="pan">${p.n}</span> → dây <b>${so3(t.doan[1])}</b></td><td>${ten(B)}${B.startsWith("GND") && t.dau.length ? `<b class="cd">→ ${t.dau.join("; ")}</b>` : ""}</td><td><small>${p.hien}</small></td></tr>`; }).join("");
+  const xa = [1, 2, 3, 4].map(n => { const ws = wires.filter(w => w.a === "GXP:" + (2 * n - 1) || w.b === "GXP:" + (2 * n - 1) || w.a === "GXP:" + 2 * n || w.b === "GXP:" + 2 * n);
+    const vao = ws.find(w => w.a === "GXP:" + (2 * n - 1) || w.b === "GXP:" + (2 * n - 1)), ra = ws.find(w => w.a === "GXP:" + 2 * n || w.b === "GXP:" + 2 * n);
+    const o = w => w.a.startsWith("GXP:") ? w.b : w.a, so = w => CD[w.key] ? CD[w.key].so.map(so3).join(", ") : "";
+    return `<tr><td><span class="pan">XA ${n}</span></td><td>${XA[n]}</td><td>${ten(o(vao))}</td><td>dây <b>${so(vao)}</b> → GX16-8 PAN chân ${2 * n - 1}–${2 * n} → dây <b>${so(ra)}</b></td><td>${ten(o(ra))}</td><td><small>Relay trong hộp module, bật qua Wi-Fi</small></td></tr>`; }).join("");
+  const an = Object.keys(AN).map(k => { const vao = wires.find(w => w.b === "CTA:" + k + "1"), ra = wires.find(w => w.a === "CTA:" + k + "2"), so = w => CD[w.key] ? CD[w.key].so.map(so3).join(", ") : "";
+    return `<tr><td><span class="pan">ẨN ${k}</span></td><td>${AN[k][0]}</td><td>${ten(vao.a)}</td><td>dây <b>${so(vao)}</b> → công tắc ${k} → dây <b>${so(ra)}</b></td><td>${ten(ra.b)}</td><td><small>${AN[k][1]}</small></td></tr>`; }).join("");
+  main.innerHTML = `<div class="card"><h3>Công tắc pan trên tấm dưới</h3><p class="hint" style="margin:0">Mỗi pan cắt 1 dây thành 2 đoạn: đầu A → công tắc pan → đầu B. Công tắc đóng = mạch bình thường, mở = tạo lỗi. Số dây là số dán nhãn.</p></div>
+  <table><thead><tr><th>Pan</th><th>Hệ thống / lỗi</th><th>Đầu A</th><th>Đi dây</th><th>Đầu B</th><th>Hiện tượng khi mở pan</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="card" style="margin-top:14px"><h3>4 pan từ xa (hộp module)</h3><p class="hint" style="margin:0">Dây đi vào giắc GX16-8 PAN của hộp module, qua tiếp điểm COM–NC của relay. Rút giắc PAN thì phải cắm giắc nối tắt.</p></div>
+  <table><thead><tr><th>Pan</th><th>Dây</th><th>Đầu vào</th><th>Đi dây</th><th>Đầu ra</th><th>Ghi chú</th></tr></thead><tbody>${xa}</tbody></table>
+  <div class="card" style="margin-top:14px"><h3>4 công tắc pan ẩn (giấu sau mica)</h3><p class="hint" style="margin:0">Đấu thẳng trên dây, không có trên mặt mica. ON = thông mạch, OFF = tạo lỗi.</p></div>
+  <table><thead><tr><th>Pan</th><th>Lỗi</th><th>Đầu vào</th><th>Đi dây</th><th>Đầu ra</th><th>Hiện tượng khi OFF</th></tr></thead><tbody>${an}</tbody></table>`;
+  main.querySelectorAll("tr[data-i]").forEach(tr => tr.onclick = () => { const w = wires[+tr.dataset.i]; tab = "dau"; curSys = w.sys; sel = { type: "w", i: w.i };
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === "dau")); render(); scrollRow(w.i); });
+}
+
+// ---------- tab Bảng chân giắc ----------
+function renderChan() {
+  const ids = curSys === "all" ? COMPONENTS.map(c => c.id) : [...new Set(wires.filter(w => trongHe(w, curSys)).flatMap(w => [w.a, w.b].map(e => e.split(":")[0])))];
+  main.innerHTML = `<p class="hint">Mỗi linh kiện: chức năng từng chân và chân đó nối tới đâu. Số chân trùng với số in cạnh giắc đo trên mica.</p>` +
+    ids.filter(id => !q || (comp[id].name + comp[id].conn + id).toLowerCase().includes(q.toLowerCase())).map(id => {
+      const c = comp[id];
+      return `<div class="card"><h3>${c.name} <small class="hint">${c.conn ? "– giắc " + c.conn : ""} · mã ${id}</small></h3>
+      ${c.note ? `<div class="hint">${c.note}</div>` : ""}
+      <table style="margin-top:6px"><thead><tr><th style="position:static;width:60px">Chân</th><th style="position:static">Chức năng</th><th style="position:static">Nối tới</th></tr></thead><tbody>
+      ${c.pinList.map(p => { const ep = id + ":" + p.n; const to = wires.filter(w => w.a === ep || w.b === ep).map(w => { const o = w.a === ep ? w.b : w.a, [oc, op] = o.split(":"); return `${comp[oc].name} <b>chân ${op}</b>${w.conf === "x" ? ' <span class="tag x">xác minh</span>' : ""}`; });
+        return `<tr><td><b>${p.n}</b></td><td>${p.f}</td><td>${to.join("<br>") || '<span class="hint">—</span>'}</td></tr>`; }).join("")}
+      </tbody></table></div>`;
+    }).join("");
+}
+
+// ---------- tab Cần xác minh ----------
+function renderXm() {
+  const ws = wires.filter(w => w.conf === "x" && trongHe(w, curSys));
+  const notes = COMPONENTS.filter(c => c.note);
+  main.innerHTML = `<div class="card"><h3>Vì sao cần xác minh?</h3><p class="hint" style="margin:0">Các dây dưới đây chưa đọc được số chân rõ ràng trên sơ đồ hãng, hoặc giữa các tài liệu ghi khác nhau. Trước khi đấu, hãy đo thông mạch trên giắc thật hoặc chụp mã phụ tùng và giắc gửi lại để tra.</p></div>
+  <div class="card"><h3>Linh kiện cần kiểm tra</h3>${notes.map(c => `<div>• <b>${c.name}</b>: ${c.note}</div>`).join("")}</div>
+  <table><thead><tr><th>#</th><th>Từ</th><th>Đến</th><th>Lý do / ghi chú</th></tr></thead><tbody>
+  ${ws.map(w => `<tr><td>${w.i + 1}</td><td>${epHtml(w.a, w)}</td><td>${epHtml(w.b, w)}</td><td>${w.note}${cdHtml(w)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function render() {
+  renderNav();
+  ({ dau: renderDau, pan: renderPan, chan: renderChan, xm: renderXm })[tab]();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  tab = b.dataset.tab; document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); render();
+});
+let qt; document.getElementById("q").oninput = e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim(); render(); }, 200); };
+render();
+{ const o = document.querySelector("nav .sys.on"); if (o && innerWidth <= 800) nav.scrollLeft = o.offsetLeft - 12; }
+</script>
+</body>
+</html>
